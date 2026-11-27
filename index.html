@@ -57,13 +57,22 @@
   .buoc span { font-size: 14.5px; color: var(--mo); }
   .buoc .so { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--vang); color: #3A2A00; border-radius: 50%; width: 26px; height: 26px; font-weight: 700; font-size: 14px; display: grid; place-items: center; }
 
-  .chi-tiet { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center; }
+  .chi-tiet { display: grid; grid-template-columns: 1fr 1.15fr; gap: 30px; align-items: start; }
   .chi-tiet + .chi-tiet { margin-top: 46px; }
   .chi-tiet.mot { grid-template-columns: 1fr; }
   .chi-tiet .mo-ta h3 { font-size: 24px; margin: 0 0 8px; }
   .khung-anh { background: var(--nen); border: 1px solid var(--vien); border-radius: 14px; overflow: hidden; }
   .khung-anh img { width: 100%; display: block; }
   .dau-xanh li::marker { color: var(--la); }
+  .anh-chu { position: relative; }
+  .anh-chu .o { position: absolute; border: 3px solid var(--vang); border-radius: 8px; box-shadow: 0 0 0 2px rgba(0,0,0,.15); pointer-events: none; }
+  .anh-chu .o span, .chu-thich .so2 { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--vang); color: #3A2A00; font-weight: 800; font-size: 14px; }
+  .anh-chu .o span { position: absolute; top: -14px; left: -14px; box-shadow: 0 1px 3px rgba(0,0,0,.35); }
+  .chu-thich { margin: 14px 0 0; padding: 0; list-style: none; }
+  .chu-thich li { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 8px; font-size: 15.5px; }
+  .chu-thich li b { color: var(--xanh); }
+  .chu-thich .so2 { flex: none; margin-top: 1px; }
+  .hop-noi { border: 2px solid var(--xanh); border-radius: 14px; padding: 18px; background: #fff; box-shadow: 0 6px 18px rgba(31,58,95,.12); }
   .hai-cot { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
 
   .kiko { display: flex; gap: 22px; align-items: flex-end; flex-wrap: wrap; justify-content: center; }
@@ -183,7 +192,23 @@
         <h3 style="color:var(--xanh)">Dreams Inspect</h3>
         <ul class="dau-xanh"><li data-t="di1"></li><li data-t="di2"></li><li data-t="di3"></li><li data-t="di4"></li><li data-t="di5"></li><li data-t="di6"></li></ul>
       </div>
-      <div class="khung-anh"><img src="man-hinh-do-kiem.png" data-alt="anhDo" alt=""></div>
+      <div class="hop-noi">
+        <div class="khung-anh anh-chu">
+          <img id="anh-do" src="man-hinh-do-kiem-en.png" data-alt="anhDo" alt="">
+          <div class="o" style="left:0;top:0;width:100%;height:7.5%"><span>1</span></div>
+          <div class="o" style="left:0;top:9.3%;width:100%;height:12.8%"><span>2</span></div>
+          <div class="o" style="left:0;top:28.2%;width:100%;height:5%"><span>3</span></div>
+          <div class="o" style="left:0;top:33.6%;width:100%;height:17.8%"><span>4</span></div>
+          <div class="o" style="left:0;top:69.6%;width:100%;height:30.2%"><span>5</span></div>
+        </div>
+        <ul class="chu-thich">
+          <li><span class="so2">1</span><span><b data-t="hl1"></b> <span data-t="hl1p"></span></span></li>
+          <li><span class="so2">2</span><span><b data-t="hl2"></b> <span data-t="hl2p"></span></span></li>
+          <li><span class="so2">3</span><span><b data-t="hl3"></b> <span data-t="hl3p"></span></span></li>
+          <li><span class="so2">4</span><span><b data-t="hl4"></b> <span data-t="hl4p"></span></span></li>
+          <li><span class="so2">5</span><span><b data-t="hl5"></b> <span data-t="hl5p"></span></span></li>
+        </ul>
+      </div>
     </div>
     <div class="hai-cot" style="margin-top:46px">
       <div class="mo-ta" id="ga-dat">
@@ -283,7 +308,7 @@ vi: { ten: "Tiếng Việt",
  lH: "Cách hoạt động trong xưởng", lP: "Một mã PO đi suốt từ lập trình đến màn hình quản lý.",
  l1: "Lập trình", l1p: "Machining tạo chương trình CNC", l2: "Quét PO", l2p: "Thẻ nhân viên + phiếu PO, không gõ tay", l3: "Gá đặt", l3p: "Biết gá thế nào, dao nào, G54", l4: "Đo kiểm", l4p: "Đạt / NG ngay, NG bắt đo lại", l5: "Tivi xưởng", l5p: "Tiến độ, WIP, hàng NG theo thời gian thực",
  di1: "Gợi ý dụng cụ theo dung sai, bắt chỉnh 0 bằng chuẩn với dung sai nhỏ", di2: "Nhận số trực tiếp từ dụng cụ đo qua cáp / đầu USB", di3: "Duyệt con đầu, tần suất đo theo độ ổn định của máy", di4: "Năng lực dụng cụ đo: Cg / Cgk, Gauge R&R (ANOVA)", di5: "Biểu đồ I-MR, luật Western Electric: thấy máy trôi trước khi ra hàng NG", di6: "Hồ sơ đo không sửa xóa lén được, có nhật ký người làm",
- anhDo: "Màn hình Dreams Inspect: đo NG, đèn đỏ, gợi ý xử lý (dữ liệu thử)", kikoChao: "Kiko – linh vật Dreams vẫy tay chào",
+ anhDo: "Màn hình Dreams Inspect thật (dữ liệu thử)", kikoChao: "Kiko – linh vật Dreams vẫy tay chào",
  ds1: "Phiếu gá theo nguyên tắc định vị 3-2-1", ds2: "Danh mục đồ gá, căn đệm, dao theo máy", ds3: "Người lập và người duyệt khác nhau – tránh nạp nhầm", ds4: "Hỗ trợ cả máy phay và máy tiện",
  dg1: "Một phần mềm, 7 thẻ: Turn, Mill, Bend, Punch, Stamp, Cut, Wire", dg2: "Chương trình cho Fanuc và Siemens (tiện, phay); mã 3B và ISO (cắt dây)", dg3: "Xuất DXF tấm cho máy cắt laser", dg4: "Công thức, lệnh đều ghi rõ nguồn tài liệu",
  dm1: "Một máy chủ trong xưởng, các máy trạm nối qua mạng nội bộ", dm2: "Trang tivi tự chuyển màn hình, không cần đăng nhập", dm3: "Tự sao lưu hằng ngày, chép thêm sang ổ khác / Google Drive", dm4: "Hệ thống nhiều doanh nghiệp: mỗi doanh nghiệp một trang riêng",
@@ -298,6 +323,7 @@ vi: { ten: "Tiếng Việt",
  q5: "Có những ngôn ngữ nào?", a5: "10 ngôn ngữ: Việt, Anh, Trung, Nhật, Hàn, Tây Ban Nha, Pháp, Đức, Bồ Đào Nha (Brazil), Nga – đổi ngay trong phần mềm.",
  q6: "Bản quyền tính thế nào?", a6: "Mỗi mã kích hoạt dùng cho một máy tính: thuê bao có thời hạn hoặc mua đứt. Dữ liệu không bị đụng tới khi hết hạn.",
  zalo: "Nhắn Zalo: báo giá, mã kích hoạt",
+ hl1: "Dung sai rõ ràng:", hl1p: "giới hạn trên / dưới, dải dung sai hiện ngay khi chọn kích thước.", hl2: "Đo ở đâu, đo thế nào:", hl2p: "vị trí đo, cách đo và dụng cụ nên dùng theo dung sai.", hl3: "Chặn dụng cụ sai:", hl3p: "sai loại, độ chia không đủ, ngoài dải đo hay quá hạn hiệu chuẩn đều không cho đo.", hl4: "Nhập số nhanh:", hl4p: "gõ tay hoặc nhận thẳng từ dụng cụ đo qua cáp / USB.", hl5: "Kết quả tức thì:", hl5p: "đèn xanh / vàng / đỏ, NG bắt đo lại, gợi ý xử lý; Kiko cho thấy kết quả từ xa.", 
  lienHeChu: "Liên hệ" },
 en: { ten: "English",
  m1: "Software", m2: "How it works", m4: "Pricing", m5: "FAQ", thu: "Free trial",
@@ -318,7 +344,7 @@ en: { ten: "English",
  lH: "How it works in the workshop", lP: "One PO code runs from programming to the manager's screen.",
  l1: "Programming", l1p: "Machining creates the CNC program", l2: "Scan PO", l2p: "Employee card + PO sheet, no typing", l3: "Setup", l3p: "How to clamp, which tools, G54", l4: "Inspection", l4p: "Pass / NG at once, NG must be re-measured", l5: "Workshop TV", l5p: "Progress, WIP, NG parts in real time",
  di1: "Suggests gauges by tolerance; zero against a master for tight tolerances", di2: "Reads values directly from gauges via cable / USB", di3: "First-piece approval, inspection frequency by machine stability", di4: "Gauge capability: Cg / Cgk, Gauge R&R (ANOVA)", di5: "I-MR chart with Western Electric rules: see drift before NG parts", di6: "Records cannot be secretly edited or deleted; full audit log",
- anhDo: "Dreams Inspect screen: NG measurement, red light, suggestions (test data)", kikoChao: "Kiko – the Dreams mascot waving hello",
+ anhDo: "Real Dreams Inspect screen (test data)", kikoChao: "Kiko – the Dreams mascot waving hello",
  ds1: "Setup sheets following the 3-2-1 locating principle", ds2: "Fixtures, shims and tools per machine", ds3: "Author and approver are different people – no wrong programs", ds4: "Milling and turning machines",
  dg1: "One program, 7 tabs: Turn, Mill, Bend, Punch, Stamp, Cut, Wire", dg2: "Programs for Fanuc and Siemens (turning, milling); 3B and ISO code (wire EDM)", dg3: "Sheet DXF export for laser cutters", dg4: "Every formula and command cites its source",
  dm1: "One server in the workshop, workstations on the local network", dm2: "TV page rotates screens, no login needed", dm3: "Daily backup, extra copy to another drive / Google Drive", dm4: "Multi-company system: one page per company",
@@ -333,6 +359,7 @@ en: { ten: "English",
  q5: "Which languages?", a5: "10 languages: Vietnamese, English, Chinese, Japanese, Korean, Spanish, French, German, Portuguese (Brazil), Russian – switch inside the software.",
  q6: "How does licensing work?", a6: "Each activation code is for one computer: time-limited subscription or perpetual. Your data is never touched when a licence expires.",
  zalo: "Message us on Zalo: quote, activation code",
+ hl1: "Clear tolerance:", hl1p: "upper / lower limits and tolerance band appear as soon as you pick a dimension.", hl2: "Where and how to measure:", hl2p: "measuring location, method and the right gauge for the tolerance.", hl3: "Wrong gauges blocked:", hl3p: "wrong type, too coarse, out of range or past calibration – measuring is not allowed.", hl4: "Fast data entry:", hl4p: "type the value or send it straight from the gauge via cable / USB.", hl5: "Instant result:", hl5p: "green / yellow / red light, NG must be re-measured, fix suggestions; Kiko shows the result from afar.", 
  lienHeChu: "Contact" },
 "zh-CN": { ten: "简体中文",
  m1: "软件", m2: "工作方式", m4: "价格", m5: "常见问题", thu: "免费试用",
@@ -353,7 +380,7 @@ en: { ten: "English",
  lH: "车间中的工作方式", lP: "一个 PO 编码贯穿编程到管理屏幕。",
  l1: "编程", l1p: "Machining 生成 CNC 程序", l2: "扫描 PO", l2p: "员工卡 + PO 单，无需手输", l3: "装夹", l3p: "怎么夹、用哪把刀、G54", l4: "检测", l4p: "立即合格 / 不良，不良须复测", l5: "车间电视", l5p: "实时进度、WIP、不良品",
  di1: "按公差推荐量具；小公差须用标准件校零", di2: "通过数据线 / USB 直接读取量具数值", di3: "首件确认，按机床稳定性确定检测频率", di4: "量具能力：Cg / Cgk、Gauge R&R（方差分析）", di5: "I-MR 控制图与 Western Electric 规则：在出现不良前发现漂移", di6: "检测记录无法偷偷修改或删除，有完整操作日志",
- anhDo: "Dreams Inspect 画面：测量不良、红灯、处理建议（测试数据）", kikoChao: "Kiko——Dreams 吉祥物在挥手",
+ anhDo: "Dreams Inspect 实际画面（测试数据）", kikoChao: "Kiko——Dreams 吉祥物在挥手",
  ds1: "按 3-2-1 定位原则编制装夹单", ds2: "按机床管理夹具、垫块、刀具", ds3: "编制人与审批人不同——避免加载错误程序", ds4: "支持铣床和车床",
  dg1: "一个软件，7 个标签：Turn、Mill、Bend、Punch、Stamp、Cut、Wire", dg2: "适用于 Fanuc 和 Siemens 的程序（车、铣）；3B 和 ISO 代码（线切割）", dg3: "为激光切割机导出板材 DXF", dg4: "所有公式和指令都注明资料来源",
  dm1: "车间一台服务器，工作站通过局域网连接", dm2: "电视页面自动轮换，无需登录", dm3: "每日备份，另存到其他硬盘 / Google Drive", dm4: "多企业系统：每家企业一个独立页面",
@@ -368,6 +395,7 @@ en: { ten: "English",
  q5: "支持哪些语言？", a5: "10 种语言：越南语、英语、中文、日语、韩语、西班牙语、法语、德语、葡萄牙语（巴西）、俄语——可在软件内切换。",
  q6: "如何授权？", a6: "每个激活码对应一台电脑：限期订阅或买断。到期后数据不受影响。",
  zalo: "通过 Zalo 联系：报价、激活码",
+ hl1: "公差一目了然：", hl1p: "选择尺寸后立即显示上下限和公差带。", hl2: "测量位置与方法：", hl2p: "测量位置、测量方法以及适合该公差的量具。", hl3: "拦截错误量具：", hl3p: "类型错误、分辨率不足、超出量程或超过校准期均禁止测量。", hl4: "快速录入：", hl4p: "手动输入，或通过数据线 / USB 直接从量具传入。", hl5: "即时结果：", hl5p: "绿 / 黄 / 红灯，不良必须复测并给出处理建议；Kiko 远远就能看到结果。", 
  lienHeChu: "联系" },
 ja: { ten: "日本語",
  m1: "ソフトウェア", m2: "仕組み", m4: "価格", m5: "よくある質問", thu: "無料試用",
@@ -388,7 +416,7 @@ ja: { ten: "日本語",
  lH: "工場での流れ", lP: "一つの PO コードがプログラミングから管理画面まで通ります。",
  l1: "プログラミング", l1p: "Machining が CNC プログラムを作成", l2: "PO スキャン", l2p: "社員証 + PO 票、手入力なし", l3: "段取り", l3p: "固定方法、工具、G54", l4: "検査", l4p: "合否がすぐ分かり、NG は再測定", l5: "工場テレビ", l5p: "進捗、WIP、NG 品をリアルタイム表示",
  di1: "公差に応じて測定器を提案、厳しい公差はマスターでゼロ合わせ", di2: "ケーブル / USB で測定器から直接数値を取得", di3: "初品承認、機械の安定度に応じた検査頻度", di4: "測定器の能力：Cg / Cgk、Gauge R&R（分散分析）", di5: "I-MR 管理図と Western Electric ルール：NG が出る前にドリフトを発見", di6: "検査記録はこっそり修正・削除できず、操作ログあり",
- anhDo: "Dreams Inspect の画面：NG 測定、赤ランプ、対処の提案（テストデータ）", kikoChao: "Dreams のマスコット、手を振るキコ",
+ anhDo: "実際の Dreams Inspect 画面（テストデータ）", kikoChao: "Dreams のマスコット、手を振るキコ",
  ds1: "3-2-1 位置決めの原則に沿った段取り表", ds2: "機械ごとの治具、スペーサー、工具", ds3: "作成者と承認者は別人――誤ったプログラムを防止", ds4: "フライス盤と旋盤に対応",
  dg1: "一つのソフトに 7 つのタブ：Turn、Mill、Bend、Punch、Stamp、Cut、Wire", dg2: "Fanuc と Siemens 向けプログラム（旋削、フライス）、3B と ISO コード（ワイヤー放電）", dg3: "レーザー加工機用の板材 DXF を出力", dg4: "すべての計算式と指令に出典を明記",
  dm1: "工場内に 1 台のサーバー、端末は社内ネットワークで接続", dm2: "テレビ画面は自動切替、ログイン不要", dm3: "毎日バックアップ、別ドライブ / Google Drive にもコピー", dm4: "複数企業システム：企業ごとに専用ページ",
@@ -403,6 +431,7 @@ ja: { ten: "日本語",
  q5: "対応言語は？", a5: "10 言語：ベトナム語、英語、中国語、日本語、韓国語、スペイン語、フランス語、ドイツ語、ポルトガル語（ブラジル）、ロシア語――ソフト内で切り替え可能。",
  q6: "ライセンスの仕組みは？", a6: "アクティベーションコードは PC 1 台ごと：期間限定のサブスクリプションまたは買い切り。期限が切れてもデータには影響しません。",
  zalo: "Zalo でお問い合わせ：見積り、アクティベーションコード",
+ hl1: "公差がひと目で：", hl1p: "寸法を選ぶとすぐに上限・下限と公差幅を表示。", hl2: "どこを、どう測るか：", hl2p: "測定位置、測り方、公差に合った測定器を表示。", hl3: "誤った測定器をブロック：", hl3p: "種類違い、分解能不足、測定範囲外、校正期限切れは測定不可。", hl4: "素早い入力：", hl4p: "手入力、またはケーブル / USB で測定器から直接入力。", hl5: "結果がすぐ分かる：", hl5p: "緑 / 黄 / 赤ランプ、NG は再測定必須、対処の提案。キコで遠くからも結果が分かる。", 
  lienHeChu: "お問い合わせ" },
 ko: { ten: "한국어",
  m1: "소프트웨어", m2: "작동 방식", m4: "가격", m5: "자주 묻는 질문", thu: "무료 체험",
@@ -423,7 +452,7 @@ ko: { ten: "한국어",
  lH: "작업장에서의 흐름", lP: "하나의 PO 코드가 프로그래밍부터 관리 화면까지 이어집니다.",
  l1: "프로그래밍", l1p: "Machining이 CNC 프로그램 생성", l2: "PO 스캔", l2p: "사원증 + PO 전표, 수기 입력 없음", l3: "셋업", l3p: "고정 방법, 공구, G54", l4: "검사", l4p: "즉시 합격 / NG, NG는 재측정", l5: "작업장 TV", l5p: "실시간 진행, WIP, NG 제품",
  di1: "공차에 맞는 측정기 제안, 좁은 공차는 마스터로 영점 조정", di2: "케이블 / USB로 측정기 값을 직접 수신", di3: "초품 승인, 기계 안정도에 따른 검사 주기", di4: "측정기 능력: Cg / Cgk, Gauge R&R (분산분석)", di5: "I-MR 관리도와 Western Electric 규칙: NG 전에 드리프트 발견", di6: "검사 기록은 몰래 수정·삭제할 수 없고 작업 로그가 남음",
- anhDo: "Dreams Inspect 화면: NG 측정, 빨간 불, 조치 제안 (테스트 데이터)", kikoChao: "손을 흔드는 Dreams 마스코트 키코",
+ anhDo: "실제 Dreams Inspect 화면 (테스트 데이터)", kikoChao: "손을 흔드는 Dreams 마스코트 키코",
  ds1: "3-2-1 위치결정 원칙에 따른 셋업 시트", ds2: "기계별 지그, 심, 공구 목록", ds3: "작성자와 승인자가 다름 – 잘못된 프로그램 방지", ds4: "밀링기와 선반 모두 지원",
  dg1: "하나의 프로그램, 7개 탭: Turn, Mill, Bend, Punch, Stamp, Cut, Wire", dg2: "Fanuc 및 Siemens용 프로그램 (선삭, 밀링), 3B 및 ISO 코드 (와이어 방전)", dg3: "레이저 절단기용 판재 DXF 내보내기", dg4: "모든 공식과 명령에 자료 출처 표기",
  dm1: "작업장에 서버 1대, 작업 PC는 내부 네트워크로 연결", dm2: "TV 페이지 자동 전환, 로그인 불필요", dm3: "매일 백업, 다른 드라이브 / Google Drive에 추가 복사", dm4: "다중 기업 시스템: 기업마다 전용 페이지",
@@ -438,6 +467,7 @@ ko: { ten: "한국어",
  q5: "어떤 언어를 지원하나요?", a5: "10개 언어: 베트남어, 영어, 중국어, 일본어, 한국어, 스페인어, 프랑스어, 독일어, 포르투갈어(브라질), 러시아어 – 프로그램 안에서 전환.",
  q6: "라이선스는 어떻게 되나요?", a6: "활성화 코드 하나는 PC 한 대용: 기간제 구독 또는 영구 구매. 기한이 끝나도 데이터는 그대로입니다.",
  zalo: "Zalo 문의: 견적, 활성화 코드",
+ hl1: "공차를 한눈에:", hl1p: "치수를 고르면 상한 / 하한과 공차 범위가 바로 표시됩니다.", hl2: "어디를, 어떻게 측정:", hl2p: "측정 위치, 측정 방법, 공차에 맞는 측정기를 안내합니다.", hl3: "잘못된 측정기 차단:", hl3p: "종류 오류, 분해능 부족, 측정 범위 밖, 교정 기한 경과 시 측정 불가.", hl4: "빠른 입력:", hl4p: "직접 입력하거나 케이블 / USB로 측정기에서 바로 전송.", hl5: "즉시 결과:", hl5p: "초록 / 노랑 / 빨강 표시, NG는 재측정 필수, 조치 제안. 키코로 멀리서도 결과 확인.", 
  lienHeChu: "문의" },
 es: { ten: "Español",
  m1: "Software", m2: "Cómo funciona", m4: "Precios", m5: "Preguntas", thu: "Prueba gratis",
@@ -458,7 +488,7 @@ es: { ten: "Español",
  lH: "Cómo funciona en el taller", lP: "Un código de PO recorre todo, de la programación a la pantalla del jefe.",
  l1: "Programación", l1p: "Machining crea el programa CNC", l2: "Escanear PO", l2p: "Tarjeta de empleado + hoja de PO, sin teclear", l3: "Preparación", l3p: "Cómo sujetar, qué herramientas, G54", l4: "Inspección", l4p: "Conforme / NG al instante, NG se vuelve a medir", l5: "TV del taller", l5p: "Avance, WIP, piezas NG en tiempo real",
  di1: "Sugiere instrumentos según la tolerancia; cero con patrón en tolerancias estrechas", di2: "Lee los valores directamente del instrumento por cable / USB", di3: "Aprobación de primera pieza, frecuencia según estabilidad de la máquina", di4: "Capacidad del instrumento: Cg / Cgk, Gauge R&R (ANOVA)", di5: "Gráfico I-MR con reglas Western Electric: vea la deriva antes de las piezas NG", di6: "Los registros no se pueden modificar ni borrar a escondidas; registro de auditoría",
- anhDo: "Pantalla de Dreams Inspect: medición NG, luz roja, sugerencias (datos de prueba)", kikoChao: "Kiko, la mascota de Dreams, saludando",
+ anhDo: "Pantalla real de Dreams Inspect (datos de prueba)", kikoChao: "Kiko, la mascota de Dreams, saludando",
  ds1: "Hojas de preparación según el principio de posicionado 3-2-1", ds2: "Utillajes, calzos y herramientas por máquina", ds3: "Quien elabora y quien aprueba son personas distintas – sin programas equivocados", ds4: "Fresadoras y tornos",
  dg1: "Un programa, 7 pestañas: Turn, Mill, Bend, Punch, Stamp, Cut, Wire", dg2: "Programas para Fanuc y Siemens (torneado, fresado); código 3B e ISO (hilo)", dg3: "Exporta DXF de chapa para corte láser", dg4: "Cada fórmula y comando indica su fuente",
  dm1: "Un servidor en el taller, puestos en la red local", dm2: "La página de TV rota sola, sin iniciar sesión", dm3: "Copia diaria, copia extra en otro disco / Google Drive", dm4: "Sistema multiempresa: una página por empresa",
@@ -473,6 +503,7 @@ es: { ten: "Español",
  q5: "¿Qué idiomas tiene?", a5: "10 idiomas: vietnamita, inglés, chino, japonés, coreano, español, francés, alemán, portugués (Brasil), ruso – se cambian dentro del programa.",
  q6: "¿Cómo funciona la licencia?", a6: "Cada código de activación es para un equipo: suscripción con plazo o licencia perpetua. Los datos no se tocan al vencer.",
  zalo: "Escríbanos por Zalo: presupuesto, código de activación",
+ hl1: "Tolerancia clara:", hl1p: "límites superior / inferior y banda de tolerancia al elegir la cota.", hl2: "Dónde y cómo medir:", hl2p: "posición, método de medición y el instrumento adecuado para la tolerancia.", hl3: "Bloquea instrumentos incorrectos:", hl3p: "tipo equivocado, resolución insuficiente, fuera de rango o calibración vencida: no se permite medir.", hl4: "Entrada rápida:", hl4p: "teclee el valor o envíelo directamente desde el instrumento por cable / USB.", hl5: "Resultado al instante:", hl5p: "luz verde / amarilla / roja, NG obliga a volver a medir, sugerencias; Kiko muestra el resultado de lejos.", 
  lienHeChu: "Contacto" },
 fr: { ten: "Français",
  m1: "Logiciels", m2: "Fonctionnement", m4: "Tarifs", m5: "FAQ", thu: "Essai gratuit",
@@ -493,7 +524,7 @@ fr: { ten: "Français",
  lH: "Fonctionnement dans l'atelier", lP: "Un code PO suit tout le parcours, de la programmation à l'écran du responsable.",
  l1: "Programmation", l1p: "Machining crée le programme CNC", l2: "Scanner le PO", l2p: "Badge + fiche PO, sans saisie", l3: "Préparation", l3p: "Comment brider, quels outils, G54", l4: "Contrôle", l4p: "Conforme / NG tout de suite, NG à remesurer", l5: "TV de l'atelier", l5p: "Avancement, WIP, pièces NG en temps réel",
  di1: "Suggère l'instrument selon la tolérance ; mise à zéro sur étalon pour les tolérances serrées", di2: "Lit les valeurs directement de l'instrument par câble / USB", di3: "Validation première pièce, fréquence selon la stabilité de la machine", di4: "Capabilité des instruments : Cg / Cgk, Gauge R&R (ANOVA)", di5: "Carte I-MR et règles Western Electric : voir la dérive avant les pièces NG", di6: "Les enregistrements ne peuvent pas être modifiés ou effacés en cachette ; journal complet",
- anhDo: "Écran Dreams Inspect : mesure NG, voyant rouge, suggestions (données de test)", kikoChao: "Kiko, la mascotte Dreams, fait coucou",
+ anhDo: "Écran réel de Dreams Inspect (données de test)", kikoChao: "Kiko, la mascotte Dreams, fait coucou",
  ds1: "Fiches de prise selon le principe de mise en position 3-2-1", ds2: "Montages, cales et outils par machine", ds3: "Auteur et approbateur différents – pas de mauvais programme", ds4: "Fraiseuses et tours",
  dg1: "Un logiciel, 7 onglets : Turn, Mill, Bend, Punch, Stamp, Cut, Wire", dg2: "Programmes pour Fanuc et Siemens (tournage, fraisage) ; code 3B et ISO (fil)", dg3: "Export DXF de tôle pour la découpe laser", dg4: "Chaque formule et commande cite sa source",
  dm1: "Un serveur dans l'atelier, postes sur le réseau local", dm2: "La page TV défile seule, sans connexion", dm3: "Sauvegarde quotidienne, copie sur un autre disque / Google Drive", dm4: "Système multi-entreprises : une page par entreprise",
@@ -508,6 +539,7 @@ fr: { ten: "Français",
  q5: "Quelles langues ?", a5: "10 langues : vietnamien, anglais, chinois, japonais, coréen, espagnol, français, allemand, portugais (Brésil), russe – à changer dans le logiciel.",
  q6: "Comment fonctionne la licence ?", a6: "Chaque code d'activation vaut pour un ordinateur : abonnement à durée limitée ou licence perpétuelle. Les données ne sont jamais touchées à l'expiration.",
  zalo: "Écrivez-nous sur Zalo : devis, code d'activation",
+ hl1: "Tolérance claire :", hl1p: "limites haute / basse et intervalle de tolérance dès le choix de la cote.", hl2: "Où et comment mesurer :", hl2p: "emplacement, méthode de mesure et instrument adapté à la tolérance.", hl3: "Instruments inadaptés bloqués :", hl3p: "mauvais type, résolution insuffisante, hors plage ou étalonnage échu : mesure interdite.", hl4: "Saisie rapide :", hl4p: "tapez la valeur ou envoyez-la directement depuis l'instrument par câble / USB.", hl5: "Résultat immédiat :", hl5p: "voyant vert / jaune / rouge, NG à remesurer, suggestions ; Kiko montre le résultat de loin.", 
  lienHeChu: "Contact" },
 de: { ten: "Deutsch",
  m1: "Software", m2: "So funktioniert's", m4: "Preise", m5: "FAQ", thu: "Kostenlos testen",
@@ -528,7 +560,7 @@ de: { ten: "Deutsch",
  lH: "So läuft es in der Werkstatt", lP: "Ein PO-Code begleitet alles – von der Programmierung bis zum Bildschirm des Leiters.",
  l1: "Programmieren", l1p: "Machining erstellt das CNC-Programm", l2: "PO scannen", l2p: "Mitarbeiterausweis + PO-Blatt, kein Tippen", l3: "Rüsten", l3p: "Wie spannen, welche Werkzeuge, G54", l4: "Prüfen", l4p: "i.O. / n.i.O. sofort, n.i.O. nachmessen", l5: "Werkstatt-TV", l5p: "Fortschritt, WIP, n.i.O.-Teile in Echtzeit",
  di1: "Schlägt Prüfmittel nach Toleranz vor; Nullabgleich am Normal bei engen Toleranzen", di2: "Liest Werte direkt vom Prüfmittel über Kabel / USB", di3: "Erstteilfreigabe, Prüfhäufigkeit nach Maschinenstabilität", di4: "Prüfmittelfähigkeit: Cg / Cgk, Gauge R&R (ANOVA)", di5: "I-MR-Regelkarte mit Western-Electric-Regeln: Drift erkennen, bevor n.i.O.-Teile entstehen", di6: "Prüfdaten lassen sich nicht heimlich ändern oder löschen; vollständiges Protokoll",
- anhDo: "Dreams-Inspect-Bildschirm: n.i.O.-Messung, rote Ampel, Vorschläge (Testdaten)", kikoChao: "Kiko, das Dreams-Maskottchen, winkt",
+ anhDo: "Echter Dreams-Inspect-Bildschirm (Testdaten)", kikoChao: "Kiko, das Dreams-Maskottchen, winkt",
  ds1: "Rüstblätter nach dem 3-2-1-Prinzip", ds2: "Vorrichtungen, Unterlagen und Werkzeuge je Maschine", ds3: "Ersteller und Freigeber sind verschiedene Personen – keine falschen Programme", ds4: "Fräs- und Drehmaschinen",
  dg1: "Ein Programm, 7 Reiter: Turn, Mill, Bend, Punch, Stamp, Cut, Wire", dg2: "Programme für Fanuc und Siemens (Drehen, Fräsen); 3B- und ISO-Code (Drahterodieren)", dg3: "Blech-DXF-Export für Laserschneidanlagen", dg4: "Jede Formel und jeder Befehl mit Quellenangabe",
  dm1: "Ein Server in der Werkstatt, Arbeitsplätze im lokalen Netz", dm2: "TV-Seite wechselt automatisch, ohne Anmeldung", dm3: "Tägliche Sicherung, zusätzliche Kopie auf anderes Laufwerk / Google Drive", dm4: "Mehrmandantensystem: eine Seite je Firma",
@@ -543,6 +575,7 @@ de: { ten: "Deutsch",
  q5: "Welche Sprachen?", a5: "10 Sprachen: Vietnamesisch, Englisch, Chinesisch, Japanisch, Koreanisch, Spanisch, Französisch, Deutsch, Portugiesisch (Brasilien), Russisch – im Programm umschaltbar.",
  q6: "Wie funktioniert die Lizenz?", a6: "Jeder Aktivierungscode gilt für einen Computer: befristetes Abonnement oder Kauflizenz. Bei Ablauf bleiben die Daten unberührt.",
  zalo: "Schreiben Sie uns auf Zalo: Angebot, Aktivierungscode",
+ hl1: "Toleranz auf einen Blick:", hl1p: "obere / untere Grenze und Toleranzband erscheinen sofort beim Wählen des Maßes.", hl2: "Wo und wie messen:", hl2p: "Messstelle, Messmethode und das passende Prüfmittel zur Toleranz.", hl3: "Falsche Prüfmittel gesperrt:", hl3p: "falscher Typ, zu grobe Auflösung, außerhalb des Messbereichs oder Kalibrierung abgelaufen – keine Messung möglich.", hl4: "Schnelle Eingabe:", hl4p: "Wert eintippen oder direkt vom Prüfmittel über Kabel / USB senden.", hl5: "Sofortiges Ergebnis:", hl5p: "Grün / Gelb / Rot, n.i.O. muss nachgemessen werden, Abhilfevorschläge; Kiko zeigt das Ergebnis schon von Weitem.", 
  lienHeChu: "Kontakt" },
 "pt-BR": { ten: "Português (Brasil)",
  m1: "Software", m2: "Como funciona", m4: "Preços", m5: "Perguntas", thu: "Teste grátis",
@@ -563,7 +596,7 @@ de: { ten: "Deutsch",
  lH: "Como funciona na oficina", lP: "Um código de PO acompanha tudo, da programação à tela do gestor.",
  l1: "Programação", l1p: "Machining cria o programa CNC", l2: "Escanear PO", l2p: "Crachá + folha de PO, sem digitar", l3: "Preparação", l3p: "Como fixar, quais ferramentas, G54", l4: "Inspeção", l4p: "Aprovado / NG na hora, NG é medido de novo", l5: "TV da oficina", l5p: "Andamento, WIP, peças NG em tempo real",
  di1: "Sugere instrumentos pela tolerância; zerar com padrão em tolerâncias apertadas", di2: "Lê os valores direto do instrumento por cabo / USB", di3: "Aprovação da primeira peça, frequência pela estabilidade da máquina", di4: "Capacidade do instrumento: Cg / Cgk, Gauge R&R (ANOVA)", di5: "Gráfico I-MR com regras Western Electric: veja a deriva antes das peças NG", di6: "Registros não podem ser alterados ou apagados às escondidas; log completo",
- anhDo: "Tela do Dreams Inspect: medição NG, luz vermelha, sugestões (dados de teste)", kikoChao: "Kiko, a mascote da Dreams, acenando",
+ anhDo: "Tela real do Dreams Inspect (dados de teste)", kikoChao: "Kiko, a mascote da Dreams, acenando",
  ds1: "Folhas de preparação pelo princípio de posicionamento 3-2-1", ds2: "Dispositivos, calços e ferramentas por máquina", ds3: "Quem elabora e quem aprova são pessoas diferentes – sem programa errado", ds4: "Fresadoras e tornos",
  dg1: "Um programa, 7 abas: Turn, Mill, Bend, Punch, Stamp, Cut, Wire", dg2: "Programas para Fanuc e Siemens (torneamento, fresamento); código 3B e ISO (fio)", dg3: "Exporta DXF de chapa para corte a laser", dg4: "Toda fórmula e comando cita a fonte",
  dm1: "Um servidor na oficina, estações na rede local", dm2: "A página da TV alterna sozinha, sem login", dm3: "Backup diário, cópia extra em outro disco / Google Drive", dm4: "Sistema multiempresa: uma página por empresa",
@@ -578,6 +611,7 @@ de: { ten: "Deutsch",
  q5: "Quais idiomas?", a5: "10 idiomas: vietnamita, inglês, chinês, japonês, coreano, espanhol, francês, alemão, português (Brasil), russo – troque dentro do programa.",
  q6: "Como funciona a licença?", a6: "Cada código de ativação vale para um computador: assinatura com prazo ou licença perpétua. Os dados não são afetados no vencimento.",
  zalo: "Fale conosco pelo Zalo: orçamento, código de ativação",
+ hl1: "Tolerância clara:", hl1p: "limites superior / inferior e faixa de tolerância assim que a cota é escolhida.", hl2: "Onde e como medir:", hl2p: "local, método de medição e o instrumento certo para a tolerância.", hl3: "Bloqueia instrumentos errados:", hl3p: "tipo errado, resolução insuficiente, fora da faixa ou calibração vencida: não é permitido medir.", hl4: "Entrada rápida:", hl4p: "digite o valor ou envie direto do instrumento por cabo / USB.", hl5: "Resultado na hora:", hl5p: "luz verde / amarela / vermelha, NG exige nova medição, sugestões; a Kiko mostra o resultado de longe.", 
  lienHeChu: "Contato" },
 ru: { ten: "Русский",
  m1: "Программы", m2: "Как это работает", m4: "Цены", m5: "Вопросы", thu: "Попробовать",
@@ -598,7 +632,7 @@ ru: { ten: "Русский",
  lH: "Как это работает в цехе", lP: "Один код PO проходит путь от программирования до экрана руководителя.",
  l1: "Программирование", l1p: "Machining создаёт программу ЧПУ", l2: "Скан PO", l2p: "Пропуск + лист PO, без ввода вручную", l3: "Наладка", l3p: "Как закрепить, какой инструмент, G54", l4: "Контроль", l4p: "Годно / брак сразу, брак перемеряется", l5: "ТВ цеха", l5p: "Ход работ, WIP, брак в реальном времени",
  di1: "Подбор средства измерения по допуску; обнуление по эталону при малых допусках", di2: "Считывает значения прямо с инструмента по кабелю / USB", di3: "Утверждение первой детали, частота контроля по стабильности станка", di4: "Пригодность средств измерения: Cg / Cgk, Gauge R&R (ANOVA)", di5: "Карта I-MR с правилами Western Electric: видно дрейф до появления брака", di6: "Записи нельзя тайно изменить или удалить; полный журнал",
- anhDo: "Экран Dreams Inspect: брак при измерении, красный сигнал, советы (тестовые данные)", kikoChao: "Кико, талисман Dreams, машет рукой",
+ anhDo: "Настоящий экран Dreams Inspect (тестовые данные)", kikoChao: "Кико, талисман Dreams, машет рукой",
  ds1: "Карты наладки по принципу базирования 3-2-1", ds2: "Приспособления, подкладки и инструмент по станкам", ds3: "Составитель и утверждающий – разные люди: без ошибочных программ", ds4: "Фрезерные и токарные станки",
  dg1: "Одна программа, 7 вкладок: Turn, Mill, Bend, Punch, Stamp, Cut, Wire", dg2: "Программы для Fanuc и Siemens (точение, фрезерование); код 3B и ISO (проволока)", dg3: "Экспорт DXF листа для лазерной резки", dg4: "Каждая формула и команда со ссылкой на источник",
  dm1: "Один сервер в цехе, рабочие места в локальной сети", dm2: "Страница ТВ листается сама, без входа", dm3: "Ежедневная копия, дополнительно на другой диск / Google Drive", dm4: "Система для многих предприятий: своя страница для каждого",
@@ -613,6 +647,7 @@ ru: { ten: "Русский",
  q5: "Какие языки?", a5: "10 языков: вьетнамский, английский, китайский, японский, корейский, испанский, французский, немецкий, португальский (Бразилия), русский – переключаются в программе.",
  q6: "Как устроена лицензия?", a6: "Каждый код активации – для одного компьютера: подписка на срок или бессрочная лицензия. По окончании срока данные не затрагиваются.",
  zalo: "Напишите нам в Zalo: цена, код активации",
+ hl1: "Допуск сразу виден:", hl1p: "верхняя / нижняя граница и поле допуска появляются при выборе размера.", hl2: "Где и как измерять:", hl2p: "место измерения, способ и подходящее средство измерения для допуска.", hl3: "Неподходящие средства измерения блокируются:", hl3p: "не тот тип, грубая цена деления, вне диапазона или истекла поверка – измерять нельзя.", hl4: "Быстрый ввод:", hl4p: "введите значение вручную или передайте прямо с инструмента по кабелю / USB.", hl5: "Мгновенный результат:", hl5p: "зелёный / жёлтый / красный, брак требует перемера, советы по устранению; Кико показывает результат издалека.", 
  lienHeChu: "Контакты" },
 };
 
@@ -641,6 +676,7 @@ function dat(ma) {
   document.querySelectorAll("[data-t]").forEach(e => { e.textContent = d[e.dataset.t] ?? T.vi[e.dataset.t]; });
   document.querySelectorAll("[data-alt]").forEach(e => { e.alt = d[e.dataset.alt] ?? T.vi[e.dataset.alt]; });
   document.title = "Dreams – " + d.h1;
+  document.getElementById("anh-do").src = ma === "vi" ? "man-hinh-do-kiem.png" : "man-hinh-do-kiem-en.png";
   const lh = document.getElementById("lien-he");
   if (lh.dataset.co) lh.querySelector("b").textContent = d.lienHeChu;
   sel.value = ma;
