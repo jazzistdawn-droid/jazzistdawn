@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dreams – Phần mềm cho xưởng cơ khí chính xác</title>
+<meta name="description" content="Dreams Inspect, Dreams Setup, Dreams Machining, Dreams Monitor: đo kiểm, gá đặt CNC, lập trình gia công và theo dõi sản xuất cho xưởng cơ khí chính xác. Dùng thử miễn phí 3 ngày.">
+<style>
+  :root { --xanh: #1F3A5F; --xanh2: #2A4A75; --cam: #C25E00; --la: #2E7D32; --tim: #2F6FD0; --vang: #F2B705; --nen: #F4F6F9; --chu: #17212B; --mo: #5A6672; --vien: #DDE3EA; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font: 17px/1.6 "Segoe UI", Arial, "Noto Sans", sans-serif; color: var(--chu); background: #fff; }
+  a { color: inherit; }
+  .khung { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+  nav { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid var(--vien); }
+  nav .khung { display: flex; align-items: center; height: 64px; gap: 20px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 22px; color: var(--xanh); text-decoration: none; }
+  .logo span.dau { width: 34px; height: 34px; border-radius: 9px; background: var(--xanh); color: #fff; display: grid; place-items: center; font-size: 18px; }
+  nav .menu { display: flex; gap: 18px; margin-left: auto; font-size: 15px; }
+  nav .menu a { text-decoration: none; color: var(--mo); }
+  nav .menu a:hover { color: var(--xanh); }
+  nav select { font: inherit; font-size: 14px; padding: 5px 6px; border: 1px solid var(--vien); border-radius: 8px; background: #fff; color: var(--chu); }
+  nav .nut-nho { background: var(--vang); color: #3A2A00; padding: 8px 14px; border-radius: 8px; font-weight: 600; text-decoration: none; font-size: 15px; white-space: nowrap; }
+
+  .dau-trang { background: linear-gradient(180deg, var(--xanh) 0%, var(--xanh2) 100%); color: #fff; }
+  .dau-trang .khung { display: flex; align-items: center; gap: 32px; padding: 48px 20px 40px; flex-wrap: wrap; }
+  .dau-trang img { height: 270px; }
+  .dau-trang h1 { font-size: 40px; line-height: 1.2; margin: 0 0 14px; }
+  .dau-trang p { margin: 0 0 20px; color: #D9E2EE; font-size: 19px; max-width: 640px; }
+  .nut { display: inline-block; padding: 13px 22px; border-radius: 10px; font-weight: 600; text-decoration: none; margin: 4px 10px 4px 0; }
+  .nut.chinh { background: var(--vang); color: #3A2A00; }
+  .nut.vien { border: 2px solid #fff; color: #fff; }
+  .so-lieu { display: flex; gap: 26px; margin-top: 22px; flex-wrap: wrap; }
+  .so-lieu div b { display: block; font-size: 24px; }
+  .so-lieu div span { color: #C8D4E3; font-size: 14px; }
+
+  section { padding: 56px 0; }
+  section.xam { background: var(--nen); }
+  h2 { font-size: 30px; margin: 0 0 8px; color: var(--xanh); }
+  .phu { color: var(--mo); margin: 0 0 26px; }
+
+  .sp { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+  .the { background: #fff; border: 1px solid var(--vien); border-radius: 14px; padding: 22px; }
+  .sp .the { display: flex; flex-direction: column; }
+  .bieu { align-self: flex-start; height: 46px; padding: 0 18px; border-radius: 12px; color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 18px; letter-spacing: .5px; margin-bottom: 12px; }
+  .ten-phu { display: block; font-size: 15px; font-weight: 400; color: var(--mo); }
+  .the h3 { margin: 0 0 6px; font-size: 21px; color: var(--xanh); }
+  .the p { margin: 0 0 10px; color: var(--mo); font-size: 16px; }
+  .the ul { margin: 0 0 14px; padding-left: 20px; font-size: 15.5px; }
+  .the ul li { margin-bottom: 4px; }
+  .the .xem { margin-top: auto; font-weight: 600; color: var(--xanh2); text-decoration: none; }
+
+  .luong { display: flex; align-items: stretch; gap: 10px; flex-wrap: wrap; }
+  .buoc { flex: 1; min-width: 160px; background: #fff; border: 1px solid var(--vien); border-radius: 12px; padding: 16px; text-align: center; position: relative; }
+  .buoc b { display: block; color: var(--xanh); margin-bottom: 4px; }
+  .buoc span { font-size: 14.5px; color: var(--mo); }
+  .buoc .so { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--vang); color: #3A2A00; border-radius: 50%; width: 26px; height: 26px; font-weight: 700; font-size: 14px; display: grid; place-items: center; }
+
+  .chi-tiet { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center; }
+  .chi-tiet + .chi-tiet { margin-top: 46px; }
+  .chi-tiet.mot { grid-template-columns: 1fr; }
+  .chi-tiet .mo-ta h3 { font-size: 24px; margin: 0 0 8px; }
+  .khung-anh { background: var(--nen); border: 1px solid var(--vien); border-radius: 14px; overflow: hidden; }
+  .khung-anh img { width: 100%; display: block; }
+  .dau-xanh li::marker { color: var(--la); }
+  .hai-cot { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+
+  .kiko { display: flex; gap: 22px; align-items: flex-end; flex-wrap: wrap; justify-content: center; }
+  .kiko figure { margin: 0; text-align: center; }
+  .kiko img { height: 200px; }
+  .kiko figcaption { font-size: 15px; color: var(--mo); }
+
+  .gia { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+  .gia .the { text-align: center; }
+  .gia .so-tien { font-size: 24px; font-weight: 700; color: var(--xanh); margin: 6px 0; }
+
+  details { background: #fff; border: 1px solid var(--vien); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
+  summary { font-weight: 600; cursor: pointer; color: var(--xanh); }
+  details p { margin: 8px 0 0; color: var(--mo); }
+
+  footer { background: var(--xanh); color: #D9E2EE; padding: 34px 0; font-size: 15px; }
+  footer .khung { display: flex; gap: 30px; flex-wrap: wrap; justify-content: space-between; }
+  footer a { color: #fff; }
+
+  @media (max-width: 860px) {
+    nav .menu { display: none; }
+    .dau-trang h1 { font-size: 30px; }
+    .dau-trang img { height: 200px; }
+    .chi-tiet, .hai-cot { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="khung">
+    <a class="logo" href="#"><span class="dau">D</span>Dreams</a>
+    <div class="menu">
+      <a href="#phan-mem" data-t="m1"></a>
+      <a href="#cach-hoat-dong" data-t="m2"></a>
+      <a href="#kiko">Kiko</a>
+      <a href="#bang-gia" data-t="m4"></a>
+      <a href="#hoi-dap" data-t="m5"></a>
+    </div>
+    <select id="nn" aria-label="Language"></select>
+    <a class="nut-nho" href="#dung-thu" data-t="thu"></a>
+  </div>
+</nav>
+
+<header class="dau-trang">
+  <div class="khung">
+    <img src="kiko-chao.svg" data-alt="kikoChao" alt="">
+    <div style="flex:1;min-width:300px">
+      <h1>Dreams<br><span data-t="h1"></span></h1>
+      <p data-t="hp"></p>
+      <a class="nut chinh" href="#dung-thu" data-t="b1"></a>
+      <a class="nut vien" href="#phan-mem" data-t="b2"></a>
+      <div class="so-lieu">
+        <div><b>4</b><span data-t="s1"></span></div>
+        <div><b>10</b><span data-t="s2"></span></div>
+        <div><b>3</b><span data-t="s3"></span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="phan-mem">
+  <div class="khung">
+    <h2 data-t="spH"></h2>
+    <p class="phu" data-t="spP"></p>
+    <div class="sp">
+      <div class="the">
+        <div class="bieu" style="background:var(--xanh)">Inspect</div>
+        <h3>Dreams Inspect<span class="ten-phu" data-t="iTen"></span></h3>
+        <p data-t="iCho"></p>
+        <ul><li data-t="i1"></li><li data-t="i2"></li><li data-t="i3"></li><li data-t="i4"></li><li data-t="i5"></li></ul>
+        <a class="xem" href="#do-kiem" data-t="xem"></a>
+      </div>
+      <div class="the">
+        <div class="bieu" style="background:var(--cam)">Setup</div>
+        <h3>Dreams Setup<span class="ten-phu" data-t="sTen"></span></h3>
+        <p data-t="sCho"></p>
+        <ul><li data-t="s1a"></li><li data-t="s2a"></li><li data-t="s3a"></li><li data-t="s4a"></li></ul>
+        <a class="xem" href="#ga-dat" data-t="xem"></a>
+      </div>
+      <div class="the">
+        <div class="bieu" style="background:var(--tim)">Machining</div>
+        <h3>Dreams Machining<span class="ten-phu" data-t="gTen"></span></h3>
+        <p data-t="gCho"></p>
+        <ul><li data-t="g1"></li><li data-t="g2"></li><li data-t="g3"></li><li data-t="g4"></li></ul>
+        <a class="xem" href="#gia-cong" data-t="xem"></a>
+      </div>
+      <div class="the">
+        <div class="bieu" style="background:var(--la)">Monitor</div>
+        <h3>Dreams Monitor<span class="ten-phu" data-t="mTen"></span></h3>
+        <p data-t="mCho"></p>
+        <ul><li data-t="mo1"></li><li data-t="mo2"></li><li data-t="mo3"></li><li data-t="mo4"></li></ul>
+        <a class="xem" href="#may-chu" data-t="xem"></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="xam" id="cach-hoat-dong">
+  <div class="khung">
+    <h2 data-t="lH"></h2>
+    <p class="phu" data-t="lP"></p>
+    <div class="luong">
+      <div class="buoc"><span class="so">1</span><b data-t="l1"></b><span data-t="l1p"></span></div>
+      <div class="buoc"><span class="so">2</span><b data-t="l2"></b><span data-t="l2p"></span></div>
+      <div class="buoc"><span class="so">3</span><b data-t="l3"></b><span data-t="l3p"></span></div>
+      <div class="buoc"><span class="so">4</span><b data-t="l4"></b><span data-t="l4p"></span></div>
+      <div class="buoc"><span class="so">5</span><b data-t="l5"></b><span data-t="l5p"></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="do-kiem">
+  <div class="khung">
+    <div class="chi-tiet">
+      <div class="mo-ta">
+        <h3 style="color:var(--xanh)">Dreams Inspect</h3>
+        <ul class="dau-xanh"><li data-t="di1"></li><li data-t="di2"></li><li data-t="di3"></li><li data-t="di4"></li><li data-t="di5"></li><li data-t="di6"></li></ul>
+      </div>
+      <div class="khung-anh"><img src="man-hinh-do-kiem.png" data-alt="anhDo" alt=""></div>
+    </div>
+    <div class="hai-cot" style="margin-top:46px">
+      <div class="mo-ta" id="ga-dat">
+        <h3 style="color:var(--cam)">Dreams Setup</h3>
+        <ul class="dau-xanh"><li data-t="ds1"></li><li data-t="ds2"></li><li data-t="ds3"></li><li data-t="ds4"></li></ul>
+      </div>
+      <div class="mo-ta" id="gia-cong">
+        <h3 style="color:var(--tim)">Dreams Machining</h3>
+        <ul class="dau-xanh"><li data-t="dg1"></li><li data-t="dg2"></li><li data-t="dg3"></li><li data-t="dg4"></li></ul>
+      </div>
+    </div>
+    <div class="chi-tiet mot" id="may-chu" style="margin-top:30px">
+      <div class="mo-ta">
+        <h3 style="color:var(--la)">Dreams Monitor</h3>
+        <ul class="dau-xanh"><li data-t="dm1"></li><li data-t="dm2"></li><li data-t="dm3"></li><li data-t="dm4"></li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="xam" id="kiko">
+  <div class="khung">
+    <h2 data-t="kH"></h2>
+    <p class="phu" data-t="kP"></p>
+    <div class="kiko">
+      <figure><img src="kiko-ok.svg" alt="Kiko"><figcaption data-t="k1"></figcaption></figure>
+      <figure><img src="kiko-ng.svg" alt="Kiko"><figcaption data-t="k2"></figcaption></figure>
+      <figure><img src="kiko-vo-tay.svg" alt="Kiko"><figcaption data-t="k3"></figcaption></figure>
+      <figure><img src="kiko-canh-bao.svg" alt="Kiko"><figcaption data-t="k4"></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="bang-gia">
+  <div class="khung">
+    <h2 data-t="gH"></h2>
+    <p class="phu"><span data-t="gP"></span> <a href="https://zalo.me/0382763900" data-t="zalo"></a></p>
+    <div class="gia">
+      <div class="the"><h3 data-t="p1"></h3><div class="so-tien" data-t="p1g"></div><p data-t="p1p"></p></div>
+      <div class="the"><h3 data-t="p2"></h3><div class="so-tien" data-t="lienHe"></div><p data-t="p2p"></p></div>
+      <div class="the"><h3 data-t="p3"></h3><div class="so-tien" data-t="lienHe"></div><p data-t="p3p"></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="xam" id="dung-thu">
+  <div class="khung">
+    <h2 data-t="tH"></h2>
+    <div class="luong">
+      <div class="buoc"><span class="so">1</span><b data-t="t1"></b><span data-t="t1p"></span></div>
+      <div class="buoc"><span class="so">2</span><b data-t="t2"></b><span data-t="t2p"></span></div>
+      <div class="buoc"><span class="so">3</span><b data-t="t3"></b><span data-t="t3p"></span></div>
+      <div class="buoc"><span class="so">4</span><b data-t="t4"></b><span data-t="t4p"></span></div>
+    </div>
+    <p style="margin-top:22px"><a class="nut chinh" href="https://github.com/jazzistdawn-droid/jazzistdawn/releases/latest" data-t="tai"></a><a class="nut" style="border:2px solid var(--xanh);color:var(--xanh)" href="https://zalo.me/0382763900" data-t="zalo"></a></p>
+  </div>
+</section>
+
+<section id="hoi-dap">
+  <div class="khung">
+    <h2 data-t="m5"></h2>
+    <details><summary data-t="q1"></summary><p data-t="a1"></p></details>
+    <details><summary data-t="q2"></summary><p data-t="a2"></p></details>
+    <details><summary data-t="q3"></summary><p data-t="a3"></p></details>
+    <details><summary data-t="q4"></summary><p data-t="a4"></p></details>
+    <details><summary data-t="q5"></summary><p data-t="a5"></p></details>
+    <details><summary data-t="q6"></summary><p data-t="a6"></p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="khung">
+    <div><b style="color:#fff;font-size:18px">Dreams</b><br><span data-t="h1"></span></div>
+    <div id="lien-he" data-co="1"><b>Liên hệ</b><br>Zalo: <a href="https://zalo.me/0382763900">0382763900</a><br>Email: <a href="mailto:jazzistdawn@gmail.com">jazzistdawn@gmail.com</a></div>
+    <div><a href="https://github.com/jazzistdawn-droid/jazzistdawn/releases/latest" data-t="tai"></a><br>© 2026 Dreams</div>
+  </div>
+</footer>
+
+<script>
+const T = {
+vi: { ten: "Tiếng Việt",
+ m1: "Phần mềm", m2: "Cách hoạt động", m4: "Bảng giá", m5: "Hỏi đáp", thu: "Dùng thử",
+ h1: "Phần mềm cho xưởng cơ khí chính xác",
+ hp: "Đo kiểm, gá đặt CNC, lập trình gia công và theo dõi sản xuất trong một hệ thống. Quét mã PO là làm việc – đạt hay NG biết ngay, tiến độ hiện trên tivi xưởng.",
+ b1: "Dùng thử miễn phí 3 ngày", b2: "Xem các phần mềm",
+ s1: "phần mềm làm việc cùng nhau", s2: "ngôn ngữ", s3: "ngày dùng thử miễn phí",
+ spH: "Các phần mềm Dreams", spP: "Dùng riêng từng phần mềm hoặc kết hợp – dữ liệu dùng chung, không nhập lại.",
+ iTen: "Phần mềm đo kiểm", iCho: "Cho người đo và phòng QC.",
+ i1: "Quét PO → đúng bản vẽ, đúng kích thước cần đo", i2: "Đèn xanh / vàng / đỏ, NG bắt đo lại, gợi ý xử lý lỗi", i3: "Chặn dụng cụ quá hạn hiệu chuẩn", i4: "Cg / Cgk, Gauge R&R, biểu đồ kiểm soát SPC", i5: "Lịch sử, báo cáo, tem lô",
+ sTen: "Phần mềm gá đặt CNC", sCho: "Cho người đứng máy CNC và lập trình CAM.",
+ s1a: "Quét PO → gá mấy lần, mặt nào trước", s2a: "G54, định vị 3-2-1, căn đệm, đồ gá, dao cho từng lần gá", s3a: "Kế hoạch gá phải được duyệt mới dùng", s4a: "In bảng gá đặt mang ra máy",
+ gTen: "Phần mềm lập trình gia công (CAM)", gCho: "Cho người lập trình CNC và gia công tấm.",
+ g1: "Turn, Mill: chương trình tiện, phay CNC", g2: "Bend: phôi trải phẳng, lực chấn", g3: "Punch, Cut: máy đột, cắt laser / plasma", g4: "Stamp: khuôn dập cắt · Wire: cắt dây EDM",
+ mTen: "Máy chủ & theo dõi sản xuất", mCho: "Cho quản lý xưởng.",
+ mo1: "Nhiều máy trạm dùng chung dữ liệu", mo2: "Màn hình tivi: WIP, INPUT, OUTPUT, tiến độ PO", mo3: "Tự sao lưu mỗi ngày, tự chạy khi bật máy", mo4: "Nút cập nhật bản mới nhất cho mọi phần mềm",
+ xem: "Xem chi tiết →",
+ lH: "Cách hoạt động trong xưởng", lP: "Một mã PO đi suốt từ lập trình đến màn hình quản lý.",
+ l1: "Lập trình", l1p: "Machining tạo chương trình CNC", l2: "Quét PO", l2p: "Thẻ nhân viên + phiếu PO, không gõ tay", l3: "Gá đặt", l3p: "Biết gá thế nào, dao nào, G54", l4: "Đo kiểm", l4p: "Đạt / NG ngay, NG bắt đo lại", l5: "Tivi xưởng", l5p: "Tiến độ, WIP, hàng NG theo thời gian thực",
+ di1: "Gợi ý dụng cụ theo dung sai, bắt chỉnh 0 bằng chuẩn với dung sai nhỏ", di2: "Nhận số trực tiếp từ dụng cụ đo qua cáp / đầu USB", di3: "Duyệt con đầu, tần suất đo theo độ ổn định của máy", di4: "Năng lực dụng cụ đo: Cg / Cgk, Gauge R&R (ANOVA)", di5: "Biểu đồ I-MR, luật Western Electric: thấy máy trôi trước khi ra hàng NG", di6: "Hồ sơ đo không sửa xóa lén được, có nhật ký người làm",
+ anhDo: "Màn hình Dreams Inspect: đo NG, đèn đỏ, gợi ý xử lý (dữ liệu thử)", kikoChao: "Kiko – linh vật Dreams vẫy tay chào",
+ ds1: "Phiếu gá theo nguyên tắc định vị 3-2-1", ds2: "Danh mục đồ gá, căn đệm, dao theo máy", ds3: "Người lập và người duyệt khác nhau – tránh nạp nhầm", ds4: "Hỗ trợ cả máy phay và máy tiện",
+ dg1: "Một phần mềm, 7 thẻ: Turn, Mill, Bend, Punch, Stamp, Cut, Wire", dg2: "Chương trình cho Fanuc và Siemens (tiện, phay); mã 3B và ISO (cắt dây)", dg3: "Xuất DXF tấm cho máy cắt laser", dg4: "Công thức, lệnh đều ghi rõ nguồn tài liệu",
+ dm1: "Một máy chủ trong xưởng, các máy trạm nối qua mạng nội bộ", dm2: "Trang tivi tự chuyển màn hình, không cần đăng nhập", dm3: "Tự sao lưu hằng ngày, chép thêm sang ổ khác / Google Drive", dm4: "Hệ thống nhiều doanh nghiệp: mỗi doanh nghiệp một trang riêng",
+ kH: "Gặp Kiko – đồng nghiệp mới của phòng QC", kP: "Nhìn từ xa cũng biết kết quả.", k1: "Đo đạt", k2: "Đo NG", k3: "Đo xong con hàng", k4: "Dụng cụ sắp hết hạn",
+ gH: "Bảng giá", gP: "Tính theo từng máy tính cài phần mềm. Máy chủ không tính phí.",
+ p1: "Dùng thử", p1g: "Miễn phí", p1p: "3 ngày, đủ mọi chức năng.", p2: "Thuê bao", p2p: "Gói 1, 3, 12 tháng. Cập nhật miễn phí.", p3: "Mua đứt", p3p: "Trả một lần, dùng không hết hạn.", lienHe: "Liên hệ báo giá",
+ tH: "Dùng thử miễn phí", t1: "Tải bộ cài", t1p: "Chọn phần mềm cần dùng ở trang tải về", t2: "Cài đặt", t2p: "Windows 10 / 11, khoảng 1 phút, không cần quyền quản trị", t3: "Dùng thử 3 ngày", t3p: "Đủ mọi chức năng", t4: "Kích hoạt", t4p: "Gửi mã máy, nhận mã kích hoạt", tai: "Tải bộ cài mới nhất",
+ q1: "Cần máy tính cấu hình thế nào?", a1: "Máy Windows 10 / 11 thông thường. Không cần cài thêm phần mềm nào.",
+ q2: "Có cần internet không?", a2: "Không bắt buộc. Phần mềm chạy trong mạng nội bộ của xưởng; kích hoạt cũng không cần internet. Có internet thì cập nhật bản mới chỉ bằng một nút.",
+ q3: "Dữ liệu có bị mất khi máy hỏng?", a3: "Máy chủ tự sao lưu mỗi ngày và chép thêm sang ổ khác hoặc Google Drive.",
+ q4: "Có dùng được với dụng cụ đo đang có?", a4: "Được: nhập tay, hoặc nối dụng cụ có cáp / đầu USB để số tự vào phần mềm.",
+ q5: "Có những ngôn ngữ nào?", a5: "10 ngôn ngữ: Việt, Anh, Trung, Nhật, Hàn, Tây Ban Nha, Pháp, Đức, Bồ Đào Nha (Brazil), Nga – đổi ngay trong phần mềm.",
+ q6: "Bản quyền tính thế nào?", a6: "Mỗi mã kích hoạt dùng cho một máy tính: thuê bao có thời hạn hoặc mua đứt. Dữ liệu không bị đụng tới khi hết hạn.",
+ zalo: "Nhắn Zalo: báo giá, mã kích hoạt",
+ lienHeChu: "Liên hệ" },
+en: { ten: "English",
+ m1: "Software", m2: "How it works", m4: "Pricing", m5: "FAQ", thu: "Free trial",
+ h1: "Software for precision machining workshops",
+ hp: "Inspection, CNC setup, machining programming and production tracking in one system. Scan the PO and start working – pass or NG at once, progress on the workshop TV.",
+ b1: "Try free for 3 days", b2: "See the software",
+ s1: "programs working together", s2: "languages", s3: "days free trial",
+ spH: "Dreams software", spP: "Use each program alone or together – shared data, no re-typing.",
+ iTen: "Inspection software", iCho: "For inspectors and the QC office.",
+ i1: "Scan PO → the right drawing, the right dimensions to measure", i2: "Green / yellow / red light, NG must be re-measured, fix suggestions", i3: "Blocks gauges past their calibration date", i4: "Cg / Cgk, Gauge R&R, SPC control charts", i5: "History, reports, lot labels",
+ sTen: "CNC setup software", sCho: "For CNC operators and CAM programmers.",
+ s1a: "Scan PO → how many setups, which face first", s2a: "G54, 3-2-1 locating, shims, fixtures, tools for each setup", s3a: "Setup plans must be approved before use", s4a: "Print the setup sheet for the machine",
+ gTen: "Machining programming software (CAM)", gCho: "For CNC and sheet-metal programmers.",
+ g1: "Turn, Mill: CNC turning and milling programs", g2: "Bend: flat blank, press-brake force", g3: "Punch, Cut: punching, laser / plasma cutting", g4: "Stamp: blanking dies · Wire: wire EDM",
+ mTen: "Server & production tracking", mCho: "For workshop managers.",
+ mo1: "Many workstations share one database", mo2: "TV screen: WIP, INPUT, OUTPUT, PO progress", mo3: "Daily automatic backup, starts with the computer", mo4: "\"Check for updates\" button in every program",
+ xem: "Details →",
+ lH: "How it works in the workshop", lP: "One PO code runs from programming to the manager's screen.",
+ l1: "Programming", l1p: "Machining creates the CNC program", l2: "Scan PO", l2p: "Employee card + PO sheet, no typing", l3: "Setup", l3p: "How to clamp, which tools, G54", l4: "Inspection", l4p: "Pass / NG at once, NG must be re-measured", l5: "Workshop TV", l5p: "Progress, WIP, NG parts in real time",
+ di1: "Suggests gauges by tolerance; zero against a master for tight tolerances", di2: "Reads values directly from gauges via cable / USB", di3: "First-piece approval, inspection frequency by machine stability", di4: "Gauge capability: Cg / Cgk, Gauge R&R (ANOVA)", di5: "I-MR chart with Western Electric rules: see drift before NG parts", di6: "Records cannot be secretly edited or deleted; full audit log",
+ anhDo: "Dreams Inspect screen: NG measurement, red light, suggestions (test data)", kikoChao: "Kiko – the Dreams mascot waving hello",
+ ds1: "Setup sheets following the 3-2-1 locating principle", ds2: "Fixtures, shims and tools per machine", ds3: "Author and approver are different people – no wrong programs", ds4: "Milling and turning machines",
+ dg1: "One program, 7 tabs: Turn, Mill, Bend, Punch, Stamp, Cut, Wire", dg2: "Programs for Fanuc and Siemens (turning, milling); 3B and ISO code (wire EDM)", dg3: "Sheet DXF export for laser cutters", dg4: "Every formula and command cites its source",
+ dm1: "One server in the workshop, workstations on the local network", dm2: "TV page rotates screens, no login needed", dm3: "Daily backup, extra copy to another drive / Google Drive", dm4: "Multi-company system: one page per company",
+ kH: "Meet Kiko – the QC team's new colleague", kP: "See the result from across the room.", k1: "Pass", k2: "NG", k3: "Part finished", k4: "Gauge expiring soon",
+ gH: "Pricing", gP: "Per computer running the software. The server is free.",
+ p1: "Trial", p1g: "Free", p1p: "3 days, all features.", p2: "Subscription", p2p: "1, 3 or 12 months. Free updates.", p3: "Perpetual", p3p: "Pay once, never expires.", lienHe: "Contact us for a quote",
+ tH: "Free trial", t1: "Download", t1p: "Pick the programs you need on the download page", t2: "Install", t2p: "Windows 10 / 11, about 1 minute, no admin rights", t3: "Try for 3 days", t3p: "All features", t4: "Activate", t4p: "Send the machine code, get an activation code", tai: "Download the latest installers",
+ q1: "What computer do I need?", a1: "An ordinary Windows 10 / 11 PC. Nothing else to install.",
+ q2: "Is internet required?", a2: "No. The software runs on the workshop's local network; activation works offline too. With internet, updating takes one button.",
+ q3: "Is data lost if a computer breaks?", a3: "The server backs up every day and copies to another drive or Google Drive.",
+ q4: "Does it work with my existing gauges?", a4: "Yes: type values in, or connect gauges with a cable / USB adapter so values arrive automatically.",
+ q5: "Which languages?", a5: "10 languages: Vietnamese, English, Chinese, Japanese, Korean, Spanish, French, German, Portuguese (Brazil), Russian – switch inside the software.",
+ q6: "How does licensing work?", a6: "Each activation code is for one computer: time-limited subscription or perpetual. Your data is never touched when a licence expires.",
+ zalo: "Message us on Zalo: quote, activation code",
+ lienHeChu: "Contact" },
+"zh-CN": { ten: "简体中文",
+ m1: "软件", m2: "工作方式", m4: "价格", m5: "常见问题", thu: "免费试用",
+ h1: "精密机械加工车间软件",
+ hp: "检测、CNC 装夹、加工编程和生产跟踪集于一个系统。扫描 PO 即可开始工作——合格或不良立即知道，进度显示在车间电视上。",
+ b1: "免费试用 3 天", b2: "查看软件",
+ s1: "款软件协同工作", s2: "种语言", s3: "天免费试用",
+ spH: "Dreams 软件", spP: "可单独使用或组合使用——数据共享，无需重复录入。",
+ iTen: "检测软件", iCho: "适用于检测员和质检部门。",
+ i1: "扫描 PO → 正确图纸、正确的待测尺寸", i2: "绿 / 黄 / 红灯，不良必须复测，给出处理建议", i3: "禁止使用超过校准期的量具", i4: "Cg / Cgk、Gauge R&R、SPC 控制图", i5: "历史记录、报告、批次标签",
+ sTen: "CNC 装夹软件", sCho: "适用于 CNC 操作员和 CAM 编程员。",
+ s1a: "扫描 PO → 装夹几次、先加工哪一面", s2a: "每次装夹的 G54、3-2-1 定位、垫块、夹具、刀具", s3a: "装夹方案须审批后方可使用", s4a: "打印装夹单带到机床旁",
+ gTen: "加工编程软件（CAM）", gCho: "适用于 CNC 和钣金编程员。",
+ g1: "Turn、Mill：CNC 车削、铣削程序", g2: "Bend：展开料、折弯力", g3: "Punch、Cut：冲床、激光 / 等离子切割", g4: "Stamp：冲裁模 · Wire：线切割",
+ mTen: "服务器与生产跟踪", mCho: "适用于车间管理者。",
+ mo1: "多台工作站共享数据", mo2: "电视画面：WIP、INPUT、OUTPUT、PO 进度", mo3: "每日自动备份，开机自动运行", mo4: "所有软件都有“检查更新”按钮",
+ xem: "查看详情 →",
+ lH: "车间中的工作方式", lP: "一个 PO 编码贯穿编程到管理屏幕。",
+ l1: "编程", l1p: "Machining 生成 CNC 程序", l2: "扫描 PO", l2p: "员工卡 + PO 单，无需手输", l3: "装夹", l3p: "怎么夹、用哪把刀、G54", l4: "检测", l4p: "立即合格 / 不良，不良须复测", l5: "车间电视", l5p: "实时进度、WIP、不良品",
+ di1: "按公差推荐量具；小公差须用标准件校零", di2: "通过数据线 / USB 直接读取量具数值", di3: "首件确认，按机床稳定性确定检测频率", di4: "量具能力：Cg / Cgk、Gauge R&R（方差分析）", di5: "I-MR 控制图与 Western Electric 规则：在出现不良前发现漂移", di6: "检测记录无法偷偷修改或删除，有完整操作日志",
+ anhDo: "Dreams Inspect 画面：测量不良、红灯、处理建议（测试数据）", kikoChao: "Kiko——Dreams 吉祥物在挥手",
+ ds1: "按 3-2-1 定位原则编制装夹单", ds2: "按机床管理夹具、垫块、刀具", ds3: "编制人与审批人不同——避免加载错误程序", ds4: "支持铣床和车床",
+ dg1: "一个软件，7 个标签：Turn、Mill、Bend、Punch、Stamp、Cut、Wire", dg2: "适用于 Fanuc 和 Siemens 的程序（车、铣）；3B 和 ISO 代码（线切割）", dg3: "为激光切割机导出板材 DXF", dg4: "所有公式和指令都注明资料来源",
+ dm1: "车间一台服务器，工作站通过局域网连接", dm2: "电视页面自动轮换，无需登录", dm3: "每日备份，另存到其他硬盘 / Google Drive", dm4: "多企业系统：每家企业一个独立页面",
+ kH: "认识 Kiko——质检部门的新同事", kP: "远远一看就知道结果。", k1: "合格", k2: "不良", k3: "整件测完", k4: "量具即将到期",
+ gH: "价格", gP: "按安装软件的电脑计费。服务器免费。",
+ p1: "试用", p1g: "免费", p1p: "3 天，全部功能。", p2: "订阅", p2p: "1、3、12 个月。免费更新。", p3: "买断", p3p: "一次付款，永久使用。", lienHe: "请联系报价",
+ tH: "免费试用", t1: "下载", t1p: "在下载页面选择需要的软件", t2: "安装", t2p: "Windows 10 / 11，约 1 分钟，无需管理员权限", t3: "试用 3 天", t3p: "全部功能", t4: "激活", t4p: "发送机器码，获取激活码", tai: "下载最新安装程序",
+ q1: "需要什么配置的电脑？", a1: "普通 Windows 10 / 11 电脑即可，无需安装其他软件。",
+ q2: "需要互联网吗？", a2: "不是必需的。软件在车间局域网内运行，激活也无需联网。有网络时，一个按钮即可更新。",
+ q3: "电脑坏了数据会丢失吗？", a3: "服务器每天自动备份，并另存到其他硬盘或 Google Drive。",
+ q4: "能用现有的量具吗？", a4: "可以：手动输入，或用数据线 / USB 连接量具自动录入数值。",
+ q5: "支持哪些语言？", a5: "10 种语言：越南语、英语、中文、日语、韩语、西班牙语、法语、德语、葡萄牙语（巴西）、俄语——可在软件内切换。",
+ q6: "如何授权？", a6: "每个激活码对应一台电脑：限期订阅或买断。到期后数据不受影响。",
+ zalo: "通过 Zalo 联系：报价、激活码",
+ lienHeChu: "联系" },
+ja: { ten: "日本語",
+ m1: "ソフトウェア", m2: "仕組み", m4: "価格", m5: "よくある質問", thu: "無料試用",
+ h1: "精密機械加工工場のためのソフトウェア",
+ hp: "検査、CNC 段取り、加工プログラミング、生産管理を一つのシステムで。PO をスキャンすればすぐ作業開始――合否はその場で、進捗は工場のテレビに表示。",
+ b1: "3 日間無料で試す", b2: "ソフトウェアを見る",
+ s1: "本のソフトが連携", s2: "言語", s3: "日間の無料試用",
+ spH: "Dreams のソフトウェア", spP: "単独でも組み合わせても使えます――データは共通、二重入力なし。",
+ iTen: "検査ソフト", iCho: "検査員と品質管理部門向け。",
+ i1: "PO をスキャン → 正しい図面、測るべき寸法", i2: "緑 / 黄 / 赤ランプ、NG は再測定必須、対処の提案", i3: "校正期限切れの測定器を使用禁止", i4: "Cg / Cgk、Gauge R&R、SPC 管理図", i5: "履歴、レポート、ロットラベル",
+ sTen: "CNC 段取りソフト", sCho: "CNC オペレーターと CAM プログラマー向け。",
+ s1a: "PO をスキャン → 段取り回数、どの面から加工するか", s2a: "段取りごとの G54、3-2-1 位置決め、スペーサー、治具、工具", s3a: "段取り計画は承認後にのみ使用可能", s4a: "段取り表を印刷して機械へ",
+ gTen: "加工プログラミングソフト（CAM）", gCho: "CNC と板金のプログラマー向け。",
+ g1: "Turn、Mill：CNC 旋削・フライス加工プログラム", g2: "Bend：展開寸法、曲げ加圧力", g3: "Punch、Cut：パンチング、レーザー / プラズマ切断", g4: "Stamp：抜き型 · Wire：ワイヤー放電加工",
+ mTen: "サーバーと生産管理", mCho: "工場管理者向け。",
+ mo1: "複数の端末でデータを共有", mo2: "テレビ画面：WIP、INPUT、OUTPUT、PO 進捗", mo3: "毎日自動バックアップ、PC 起動時に自動起動", mo4: "すべてのソフトに「アップデートを確認」ボタン",
+ xem: "詳細を見る →",
+ lH: "工場での流れ", lP: "一つの PO コードがプログラミングから管理画面まで通ります。",
+ l1: "プログラミング", l1p: "Machining が CNC プログラムを作成", l2: "PO スキャン", l2p: "社員証 + PO 票、手入力なし", l3: "段取り", l3p: "固定方法、工具、G54", l4: "検査", l4p: "合否がすぐ分かり、NG は再測定", l5: "工場テレビ", l5p: "進捗、WIP、NG 品をリアルタイム表示",
+ di1: "公差に応じて測定器を提案、厳しい公差はマスターでゼロ合わせ", di2: "ケーブル / USB で測定器から直接数値を取得", di3: "初品承認、機械の安定度に応じた検査頻度", di4: "測定器の能力：Cg / Cgk、Gauge R&R（分散分析）", di5: "I-MR 管理図と Western Electric ルール：NG が出る前にドリフトを発見", di6: "検査記録はこっそり修正・削除できず、操作ログあり",
+ anhDo: "Dreams Inspect の画面：NG 測定、赤ランプ、対処の提案（テストデータ）", kikoChao: "Dreams のマスコット、手を振るキコ",
+ ds1: "3-2-1 位置決めの原則に沿った段取り表", ds2: "機械ごとの治具、スペーサー、工具", ds3: "作成者と承認者は別人――誤ったプログラムを防止", ds4: "フライス盤と旋盤に対応",
+ dg1: "一つのソフトに 7 つのタブ：Turn、Mill、Bend、Punch、Stamp、Cut、Wire", dg2: "Fanuc と Siemens 向けプログラム（旋削、フライス）、3B と ISO コード（ワイヤー放電）", dg3: "レーザー加工機用の板材 DXF を出力", dg4: "すべての計算式と指令に出典を明記",
+ dm1: "工場内に 1 台のサーバー、端末は社内ネットワークで接続", dm2: "テレビ画面は自動切替、ログイン不要", dm3: "毎日バックアップ、別ドライブ / Google Drive にもコピー", dm4: "複数企業システム：企業ごとに専用ページ",
+ kH: "キコに会おう――品質管理部門の新しい仲間", kP: "遠くからでも結果が分かります。", k1: "合格", k2: "NG", k3: "1 個測定完了", k4: "測定器の期限間近",
+ gH: "価格", gP: "ソフトをインストールする PC ごとの料金。サーバーは無料。",
+ p1: "試用", p1g: "無料", p1p: "3 日間、全機能。", p2: "サブスクリプション", p2p: "1、3、12 か月。アップデート無料。", p3: "買い切り", p3p: "一度の支払いで期限なし。", lienHe: "お見積りはお問い合わせください",
+ tH: "無料試用", t1: "ダウンロード", t1p: "ダウンロードページで必要なソフトを選択", t2: "インストール", t2p: "Windows 10 / 11、約 1 分、管理者権限不要", t3: "3 日間試用", t3p: "全機能", t4: "アクティベーション", t4p: "マシンコードを送り、アクティベーションコードを受け取る", tai: "最新のインストーラーをダウンロード",
+ q1: "どんな PC が必要ですか？", a1: "一般的な Windows 10 / 11 の PC で動きます。他のソフトのインストールは不要です。",
+ q2: "インターネットは必要ですか？", a2: "必須ではありません。工場の社内ネットワークで動作し、アクティベーションもオフラインで可能です。インターネットがあればボタン一つで更新できます。",
+ q3: "PC が壊れたらデータは消えますか？", a3: "サーバーが毎日バックアップし、別ドライブや Google Drive にもコピーします。",
+ q4: "手持ちの測定器は使えますか？", a4: "使えます：手入力、またはケーブル / USB で接続して自動入力。",
+ q5: "対応言語は？", a5: "10 言語：ベトナム語、英語、中国語、日本語、韓国語、スペイン語、フランス語、ドイツ語、ポルトガル語（ブラジル）、ロシア語――ソフト内で切り替え可能。",
+ q6: "ライセンスの仕組みは？", a6: "アクティベーションコードは PC 1 台ごと：期間限定のサブスクリプションまたは買い切り。期限が切れてもデータには影響しません。",
+ zalo: "Zalo でお問い合わせ：見積り、アクティベーションコード",
+ lienHeChu: "お問い合わせ" },
+ko: { ten: "한국어",
+ m1: "소프트웨어", m2: "작동 방식", m4: "가격", m5: "자주 묻는 질문", thu: "무료 체험",
+ h1: "정밀 기계 가공 작업장을 위한 소프트웨어",
+ hp: "검사, CNC 셋업, 가공 프로그래밍, 생산 추적을 하나의 시스템으로. PO를 스캔하면 바로 작업 – 합격/NG는 즉시, 진행 상황은 작업장 TV에.",
+ b1: "3일 무료 체험", b2: "소프트웨어 보기",
+ s1: "개 프로그램이 함께 작동", s2: "개 언어", s3: "일 무료 체험",
+ spH: "Dreams 소프트웨어", spP: "따로 또는 함께 사용 – 데이터 공유, 재입력 없음.",
+ iTen: "검사 소프트웨어", iCho: "검사원과 품질관리팀용.",
+ i1: "PO 스캔 → 올바른 도면, 측정할 치수", i2: "초록 / 노랑 / 빨강 표시등, NG는 재측정 필수, 조치 제안", i3: "교정 기한이 지난 측정기 사용 차단", i4: "Cg / Cgk, Gauge R&R, SPC 관리도", i5: "이력, 보고서, 로트 라벨",
+ sTen: "CNC 셋업 소프트웨어", sCho: "CNC 작업자와 CAM 프로그래머용.",
+ s1a: "PO 스캔 → 셋업 횟수, 먼저 가공할 면", s2a: "셋업마다 G54, 3-2-1 위치결정, 심, 지그, 공구", s3a: "셋업 계획은 승인 후에만 사용", s4a: "셋업 시트를 인쇄해 기계로",
+ gTen: "가공 프로그래밍 소프트웨어 (CAM)", gCho: "CNC 및 판금 프로그래머용.",
+ g1: "Turn, Mill: CNC 선삭, 밀링 프로그램", g2: "Bend: 전개 치수, 절곡력", g3: "Punch, Cut: 펀칭, 레이저 / 플라즈마 절단", g4: "Stamp: 블랭킹 금형 · Wire: 와이어 방전가공",
+ mTen: "서버 및 생산 추적", mCho: "작업장 관리자용.",
+ mo1: "여러 작업 PC가 데이터 공유", mo2: "TV 화면: WIP, INPUT, OUTPUT, PO 진행", mo3: "매일 자동 백업, PC 켜면 자동 실행", mo4: "모든 프로그램에 \"업데이트 확인\" 버튼",
+ xem: "자세히 보기 →",
+ lH: "작업장에서의 흐름", lP: "하나의 PO 코드가 프로그래밍부터 관리 화면까지 이어집니다.",
+ l1: "프로그래밍", l1p: "Machining이 CNC 프로그램 생성", l2: "PO 스캔", l2p: "사원증 + PO 전표, 수기 입력 없음", l3: "셋업", l3p: "고정 방법, 공구, G54", l4: "검사", l4p: "즉시 합격 / NG, NG는 재측정", l5: "작업장 TV", l5p: "실시간 진행, WIP, NG 제품",
+ di1: "공차에 맞는 측정기 제안, 좁은 공차는 마스터로 영점 조정", di2: "케이블 / USB로 측정기 값을 직접 수신", di3: "초품 승인, 기계 안정도에 따른 검사 주기", di4: "측정기 능력: Cg / Cgk, Gauge R&R (분산분석)", di5: "I-MR 관리도와 Western Electric 규칙: NG 전에 드리프트 발견", di6: "검사 기록은 몰래 수정·삭제할 수 없고 작업 로그가 남음",
+ anhDo: "Dreams Inspect 화면: NG 측정, 빨간 불, 조치 제안 (테스트 데이터)", kikoChao: "손을 흔드는 Dreams 마스코트 키코",
+ ds1: "3-2-1 위치결정 원칙에 따른 셋업 시트", ds2: "기계별 지그, 심, 공구 목록", ds3: "작성자와 승인자가 다름 – 잘못된 프로그램 방지", ds4: "밀링기와 선반 모두 지원",
+ dg1: "하나의 프로그램, 7개 탭: Turn, Mill, Bend, Punch, Stamp, Cut, Wire", dg2: "Fanuc 및 Siemens용 프로그램 (선삭, 밀링), 3B 및 ISO 코드 (와이어 방전)", dg3: "레이저 절단기용 판재 DXF 내보내기", dg4: "모든 공식과 명령에 자료 출처 표기",
+ dm1: "작업장에 서버 1대, 작업 PC는 내부 네트워크로 연결", dm2: "TV 페이지 자동 전환, 로그인 불필요", dm3: "매일 백업, 다른 드라이브 / Google Drive에 추가 복사", dm4: "다중 기업 시스템: 기업마다 전용 페이지",
+ kH: "키코를 만나보세요 – 품질팀의 새 동료", kP: "멀리서도 결과를 알 수 있습니다.", k1: "합격", k2: "NG", k3: "한 개 측정 완료", k4: "측정기 기한 임박",
+ gH: "가격", gP: "소프트웨어를 설치한 PC당 요금. 서버는 무료.",
+ p1: "체험", p1g: "무료", p1p: "3일, 모든 기능.", p2: "구독", p2p: "1, 3, 12개월. 업데이트 무료.", p3: "영구 구매", p3p: "한 번 결제, 기한 없음.", lienHe: "견적 문의",
+ tH: "무료 체험", t1: "다운로드", t1p: "다운로드 페이지에서 필요한 프로그램 선택", t2: "설치", t2p: "Windows 10 / 11, 약 1분, 관리자 권한 불필요", t3: "3일 체험", t3p: "모든 기능", t4: "활성화", t4p: "기기 코드를 보내고 활성화 코드 받기", tai: "최신 설치 파일 다운로드",
+ q1: "어떤 PC가 필요한가요?", a1: "일반 Windows 10 / 11 PC면 됩니다. 다른 프로그램 설치는 필요 없습니다.",
+ q2: "인터넷이 필요한가요?", a2: "필수는 아닙니다. 작업장 내부 네트워크에서 작동하며 활성화도 오프라인으로 됩니다. 인터넷이 있으면 버튼 하나로 업데이트합니다.",
+ q3: "PC가 고장 나면 데이터가 사라지나요?", a3: "서버가 매일 백업하고 다른 드라이브나 Google Drive에 복사합니다.",
+ q4: "기존 측정기를 쓸 수 있나요?", a4: "네: 직접 입력하거나 케이블 / USB로 연결해 자동 입력합니다.",
+ q5: "어떤 언어를 지원하나요?", a5: "10개 언어: 베트남어, 영어, 중국어, 일본어, 한국어, 스페인어, 프랑스어, 독일어, 포르투갈어(브라질), 러시아어 – 프로그램 안에서 전환.",
+ q6: "라이선스는 어떻게 되나요?", a6: "활성화 코드 하나는 PC 한 대용: 기간제 구독 또는 영구 구매. 기한이 끝나도 데이터는 그대로입니다.",
+ zalo: "Zalo 문의: 견적, 활성화 코드",
+ lienHeChu: "문의" },
+es: { ten: "Español",
+ m1: "Software", m2: "Cómo funciona", m4: "Precios", m5: "Preguntas", thu: "Prueba gratis",
+ h1: "Software para talleres de mecanizado de precisión",
+ hp: "Inspección, preparación CNC, programación de mecanizado y seguimiento de producción en un solo sistema. Escanee el PO y empiece – conforme o NG al instante, avance en la TV del taller.",
+ b1: "Pruebe gratis 3 días", b2: "Ver el software",
+ s1: "programas que trabajan juntos", s2: "idiomas", s3: "días de prueba gratis",
+ spH: "Software Dreams", spP: "Use cada programa solo o combinado – datos compartidos, sin volver a teclear.",
+ iTen: "Software de inspección", iCho: "Para inspectores y el departamento de calidad.",
+ i1: "Escanear PO → el plano correcto, las cotas a medir", i2: "Luz verde / amarilla / roja, NG obliga a volver a medir, sugerencias", i3: "Bloquea instrumentos con calibración vencida", i4: "Cg / Cgk, Gauge R&R, gráficos de control SPC", i5: "Historial, informes, etiquetas de lote",
+ sTen: "Software de preparación CNC", sCho: "Para operarios CNC y programadores CAM.",
+ s1a: "Escanear PO → cuántas fijaciones, qué cara primero", s2a: "G54, posicionado 3-2-1, calzos, utillajes, herramientas por fijación", s3a: "El plan de fijación debe aprobarse antes de usarse", s4a: "Imprima la hoja de preparación para la máquina",
+ gTen: "Software de programación (CAM)", gCho: "Para programadores CNC y de chapa.",
+ g1: "Turn, Mill: programas de torneado y fresado CNC", g2: "Bend: desarrollo en plano, fuerza de plegado", g3: "Punch, Cut: punzonado, corte láser / plasma", g4: "Stamp: matrices de corte · Wire: electroerosión por hilo",
+ mTen: "Servidor y seguimiento de producción", mCho: "Para jefes de taller.",
+ mo1: "Varios puestos comparten los datos", mo2: "Pantalla de TV: WIP, INPUT, OUTPUT, avance de PO", mo3: "Copia de seguridad diaria, arranca con el equipo", mo4: "Botón \"Buscar actualizaciones\" en cada programa",
+ xem: "Ver detalles →",
+ lH: "Cómo funciona en el taller", lP: "Un código de PO recorre todo, de la programación a la pantalla del jefe.",
+ l1: "Programación", l1p: "Machining crea el programa CNC", l2: "Escanear PO", l2p: "Tarjeta de empleado + hoja de PO, sin teclear", l3: "Preparación", l3p: "Cómo sujetar, qué herramientas, G54", l4: "Inspección", l4p: "Conforme / NG al instante, NG se vuelve a medir", l5: "TV del taller", l5p: "Avance, WIP, piezas NG en tiempo real",
+ di1: "Sugiere instrumentos según la tolerancia; cero con patrón en tolerancias estrechas", di2: "Lee los valores directamente del instrumento por cable / USB", di3: "Aprobación de primera pieza, frecuencia según estabilidad de la máquina", di4: "Capacidad del instrumento: Cg / Cgk, Gauge R&R (ANOVA)", di5: "Gráfico I-MR con reglas Western Electric: vea la deriva antes de las piezas NG", di6: "Los registros no se pueden modificar ni borrar a escondidas; registro de auditoría",
+ anhDo: "Pantalla de Dreams Inspect: medición NG, luz roja, sugerencias (datos de prueba)", kikoChao: "Kiko, la mascota de Dreams, saludando",
+ ds1: "Hojas de preparación según el principio de posicionado 3-2-1", ds2: "Utillajes, calzos y herramientas por máquina", ds3: "Quien elabora y quien aprueba son personas distintas – sin programas equivocados", ds4: "Fresadoras y tornos",
+ dg1: "Un programa, 7 pestañas: Turn, Mill, Bend, Punch, Stamp, Cut, Wire", dg2: "Programas para Fanuc y Siemens (torneado, fresado); código 3B e ISO (hilo)", dg3: "Exporta DXF de chapa para corte láser", dg4: "Cada fórmula y comando indica su fuente",
+ dm1: "Un servidor en el taller, puestos en la red local", dm2: "La página de TV rota sola, sin iniciar sesión", dm3: "Copia diaria, copia extra en otro disco / Google Drive", dm4: "Sistema multiempresa: una página por empresa",
+ kH: "Conozca a Kiko – nueva compañera del equipo de calidad", kP: "Vea el resultado desde lejos.", k1: "Conforme", k2: "NG", k3: "Pieza terminada", k4: "Instrumento a punto de vencer",
+ gH: "Precios", gP: "Por cada equipo con el software instalado. El servidor es gratis.",
+ p1: "Prueba", p1g: "Gratis", p1p: "3 días, todas las funciones.", p2: "Suscripción", p2p: "1, 3 o 12 meses. Actualizaciones gratis.", p3: "Licencia perpetua", p3p: "Un solo pago, sin vencimiento.", lienHe: "Solicite presupuesto",
+ tH: "Prueba gratis", t1: "Descargar", t1p: "Elija los programas en la página de descargas", t2: "Instalar", t2p: "Windows 10 / 11, 1 minuto aprox., sin permisos de administrador", t3: "Pruebe 3 días", t3p: "Todas las funciones", t4: "Activar", t4p: "Envíe el código de máquina, reciba el código de activación", tai: "Descargar los instaladores más recientes",
+ q1: "¿Qué equipo necesito?", a1: "Un PC normal con Windows 10 / 11. No hay que instalar nada más.",
+ q2: "¿Hace falta internet?", a2: "No es obligatorio. El software funciona en la red local del taller; la activación también es sin conexión. Con internet, actualizar es un solo botón.",
+ q3: "¿Se pierden los datos si falla un equipo?", a3: "El servidor hace copia diaria y la duplica en otro disco o en Google Drive.",
+ q4: "¿Funciona con mis instrumentos actuales?", a4: "Sí: teclee los valores o conecte el instrumento por cable / USB para que lleguen solos.",
+ q5: "¿Qué idiomas tiene?", a5: "10 idiomas: vietnamita, inglés, chino, japonés, coreano, español, francés, alemán, portugués (Brasil), ruso – se cambian dentro del programa.",
+ q6: "¿Cómo funciona la licencia?", a6: "Cada código de activación es para un equipo: suscripción con plazo o licencia perpetua. Los datos no se tocan al vencer.",
+ zalo: "Escríbanos por Zalo: presupuesto, código de activación",
+ lienHeChu: "Contacto" },
+fr: { ten: "Français",
+ m1: "Logiciels", m2: "Fonctionnement", m4: "Tarifs", m5: "FAQ", thu: "Essai gratuit",
+ h1: "Logiciels pour ateliers d'usinage de précision",
+ hp: "Contrôle, préparation CNC, programmation d'usinage et suivi de production dans un seul système. Scannez le PO et travaillez – conforme ou NG immédiatement, avancement sur la TV de l'atelier.",
+ b1: "Essai gratuit de 3 jours", b2: "Voir les logiciels",
+ s1: "logiciels qui travaillent ensemble", s2: "langues", s3: "jours d'essai gratuit",
+ spH: "Les logiciels Dreams", spP: "Utilisez chaque logiciel seul ou ensemble – données partagées, sans ressaisie.",
+ iTen: "Logiciel de contrôle", iCho: "Pour les contrôleurs et le service qualité.",
+ i1: "Scanner le PO → le bon plan, les bonnes cotes à mesurer", i2: "Voyant vert / jaune / rouge, NG à remesurer, suggestions", i3: "Bloque les instruments dont l'étalonnage est échu", i4: "Cg / Cgk, Gauge R&R, cartes de contrôle SPC", i5: "Historique, rapports, étiquettes de lot",
+ sTen: "Logiciel de préparation CNC", sCho: "Pour les opérateurs CNC et programmeurs FAO.",
+ s1a: "Scanner le PO → combien de prises, quelle face d'abord", s2a: "G54, mise en position 3-2-1, cales, montages, outils par prise", s3a: "Le plan de prise doit être validé avant usage", s4a: "Imprimer la fiche de réglage pour la machine",
+ gTen: "Logiciel de programmation (FAO)", gCho: "Pour les programmeurs CNC et tôlerie.",
+ g1: "Turn, Mill : programmes de tournage et fraisage CNC", g2: "Bend : développé, effort de pliage", g3: "Punch, Cut : poinçonnage, découpe laser / plasma", g4: "Stamp : outils de découpe · Wire : électroérosion à fil",
+ mTen: "Serveur et suivi de production", mCho: "Pour les responsables d'atelier.",
+ mo1: "Plusieurs postes partagent les données", mo2: "Écran TV : WIP, INPUT, OUTPUT, avancement des PO", mo3: "Sauvegarde quotidienne, démarre avec l'ordinateur", mo4: "Bouton « Rechercher des mises à jour » dans chaque logiciel",
+ xem: "Détails →",
+ lH: "Fonctionnement dans l'atelier", lP: "Un code PO suit tout le parcours, de la programmation à l'écran du responsable.",
+ l1: "Programmation", l1p: "Machining crée le programme CNC", l2: "Scanner le PO", l2p: "Badge + fiche PO, sans saisie", l3: "Préparation", l3p: "Comment brider, quels outils, G54", l4: "Contrôle", l4p: "Conforme / NG tout de suite, NG à remesurer", l5: "TV de l'atelier", l5p: "Avancement, WIP, pièces NG en temps réel",
+ di1: "Suggère l'instrument selon la tolérance ; mise à zéro sur étalon pour les tolérances serrées", di2: "Lit les valeurs directement de l'instrument par câble / USB", di3: "Validation première pièce, fréquence selon la stabilité de la machine", di4: "Capabilité des instruments : Cg / Cgk, Gauge R&R (ANOVA)", di5: "Carte I-MR et règles Western Electric : voir la dérive avant les pièces NG", di6: "Les enregistrements ne peuvent pas être modifiés ou effacés en cachette ; journal complet",
+ anhDo: "Écran Dreams Inspect : mesure NG, voyant rouge, suggestions (données de test)", kikoChao: "Kiko, la mascotte Dreams, fait coucou",
+ ds1: "Fiches de prise selon le principe de mise en position 3-2-1", ds2: "Montages, cales et outils par machine", ds3: "Auteur et approbateur différents – pas de mauvais programme", ds4: "Fraiseuses et tours",
+ dg1: "Un logiciel, 7 onglets : Turn, Mill, Bend, Punch, Stamp, Cut, Wire", dg2: "Programmes pour Fanuc et Siemens (tournage, fraisage) ; code 3B et ISO (fil)", dg3: "Export DXF de tôle pour la découpe laser", dg4: "Chaque formule et commande cite sa source",
+ dm1: "Un serveur dans l'atelier, postes sur le réseau local", dm2: "La page TV défile seule, sans connexion", dm3: "Sauvegarde quotidienne, copie sur un autre disque / Google Drive", dm4: "Système multi-entreprises : une page par entreprise",
+ kH: "Voici Kiko – la nouvelle collègue du service qualité", kP: "Le résultat se voit de loin.", k1: "Conforme", k2: "NG", k3: "Pièce terminée", k4: "Instrument bientôt échu",
+ gH: "Tarifs", gP: "Par ordinateur équipé du logiciel. Le serveur est gratuit.",
+ p1: "Essai", p1g: "Gratuit", p1p: "3 jours, toutes les fonctions.", p2: "Abonnement", p2p: "1, 3 ou 12 mois. Mises à jour gratuites.", p3: "Licence perpétuelle", p3p: "Un seul paiement, sans expiration.", lienHe: "Devis sur demande",
+ tH: "Essai gratuit", t1: "Télécharger", t1p: "Choisissez les logiciels sur la page de téléchargement", t2: "Installer", t2p: "Windows 10 / 11, environ 1 minute, sans droits administrateur", t3: "Essai 3 jours", t3p: "Toutes les fonctions", t4: "Activer", t4p: "Envoyez le code machine, recevez le code d'activation", tai: "Télécharger les derniers installateurs",
+ q1: "Quel ordinateur faut-il ?", a1: "Un PC ordinaire sous Windows 10 / 11. Rien d'autre à installer.",
+ q2: "Faut-il internet ?", a2: "Non. Le logiciel fonctionne sur le réseau local de l'atelier ; l'activation aussi, hors ligne. Avec internet, la mise à jour se fait en un clic.",
+ q3: "Les données sont-elles perdues si un PC tombe en panne ?", a3: "Le serveur sauvegarde chaque jour et copie sur un autre disque ou Google Drive.",
+ q4: "Mes instruments actuels fonctionnent-ils ?", a4: "Oui : saisie manuelle, ou instrument relié par câble / USB pour une saisie automatique.",
+ q5: "Quelles langues ?", a5: "10 langues : vietnamien, anglais, chinois, japonais, coréen, espagnol, français, allemand, portugais (Brésil), russe – à changer dans le logiciel.",
+ q6: "Comment fonctionne la licence ?", a6: "Chaque code d'activation vaut pour un ordinateur : abonnement à durée limitée ou licence perpétuelle. Les données ne sont jamais touchées à l'expiration.",
+ zalo: "Écrivez-nous sur Zalo : devis, code d'activation",
+ lienHeChu: "Contact" },
+de: { ten: "Deutsch",
+ m1: "Software", m2: "So funktioniert's", m4: "Preise", m5: "FAQ", thu: "Kostenlos testen",
+ h1: "Software für Präzisions-Zerspanungsbetriebe",
+ hp: "Prüfung, CNC-Rüsten, Bearbeitungsprogrammierung und Fertigungsverfolgung in einem System. PO scannen und loslegen – i.O. oder n.i.O. sofort, Fortschritt auf dem Werkstatt-Fernseher.",
+ b1: "3 Tage kostenlos testen", b2: "Software ansehen",
+ s1: "Programme arbeiten zusammen", s2: "Sprachen", s3: "Tage kostenlos testen",
+ spH: "Dreams-Software", spP: "Jedes Programm einzeln oder kombiniert – gemeinsame Daten, keine Doppeleingabe.",
+ iTen: "Prüfsoftware", iCho: "Für Prüfer und die Qualitätssicherung.",
+ i1: "PO scannen → richtige Zeichnung, richtige Prüfmaße", i2: "Grün / Gelb / Rot, n.i.O. muss nachgemessen werden, Abhilfevorschläge", i3: "Sperrt Prüfmittel mit abgelaufener Kalibrierung", i4: "Cg / Cgk, Gauge R&R, SPC-Regelkarten", i5: "Verlauf, Berichte, Losetiketten",
+ sTen: "CNC-Rüstsoftware", sCho: "Für CNC-Bediener und CAM-Programmierer.",
+ s1a: "PO scannen → wie viele Aufspannungen, welche Seite zuerst", s2a: "G54, 3-2-1-Positionierung, Unterlagen, Vorrichtungen, Werkzeuge je Aufspannung", s3a: "Rüstpläne müssen vor Gebrauch freigegeben sein", s4a: "Rüstblatt ausdrucken und an die Maschine",
+ gTen: "Bearbeitungsprogrammierung (CAM)", gCho: "Für CNC- und Blech-Programmierer.",
+ g1: "Turn, Mill: CNC-Dreh- und Fräsprogramme", g2: "Bend: Abwicklung, Biegekraft", g3: "Punch, Cut: Stanzen, Laser- / Plasmaschneiden", g4: "Stamp: Schneidwerkzeuge · Wire: Drahterodieren",
+ mTen: "Server & Fertigungsverfolgung", mCho: "Für Werkstattleiter.",
+ mo1: "Mehrere Arbeitsplätze teilen die Daten", mo2: "TV-Anzeige: WIP, INPUT, OUTPUT, PO-Fortschritt", mo3: "Tägliche automatische Sicherung, startet mit dem PC", mo4: "Schaltfläche „Nach Updates suchen“ in jedem Programm",
+ xem: "Details →",
+ lH: "So läuft es in der Werkstatt", lP: "Ein PO-Code begleitet alles – von der Programmierung bis zum Bildschirm des Leiters.",
+ l1: "Programmieren", l1p: "Machining erstellt das CNC-Programm", l2: "PO scannen", l2p: "Mitarbeiterausweis + PO-Blatt, kein Tippen", l3: "Rüsten", l3p: "Wie spannen, welche Werkzeuge, G54", l4: "Prüfen", l4p: "i.O. / n.i.O. sofort, n.i.O. nachmessen", l5: "Werkstatt-TV", l5p: "Fortschritt, WIP, n.i.O.-Teile in Echtzeit",
+ di1: "Schlägt Prüfmittel nach Toleranz vor; Nullabgleich am Normal bei engen Toleranzen", di2: "Liest Werte direkt vom Prüfmittel über Kabel / USB", di3: "Erstteilfreigabe, Prüfhäufigkeit nach Maschinenstabilität", di4: "Prüfmittelfähigkeit: Cg / Cgk, Gauge R&R (ANOVA)", di5: "I-MR-Regelkarte mit Western-Electric-Regeln: Drift erkennen, bevor n.i.O.-Teile entstehen", di6: "Prüfdaten lassen sich nicht heimlich ändern oder löschen; vollständiges Protokoll",
+ anhDo: "Dreams-Inspect-Bildschirm: n.i.O.-Messung, rote Ampel, Vorschläge (Testdaten)", kikoChao: "Kiko, das Dreams-Maskottchen, winkt",
+ ds1: "Rüstblätter nach dem 3-2-1-Prinzip", ds2: "Vorrichtungen, Unterlagen und Werkzeuge je Maschine", ds3: "Ersteller und Freigeber sind verschiedene Personen – keine falschen Programme", ds4: "Fräs- und Drehmaschinen",
+ dg1: "Ein Programm, 7 Reiter: Turn, Mill, Bend, Punch, Stamp, Cut, Wire", dg2: "Programme für Fanuc und Siemens (Drehen, Fräsen); 3B- und ISO-Code (Drahterodieren)", dg3: "Blech-DXF-Export für Laserschneidanlagen", dg4: "Jede Formel und jeder Befehl mit Quellenangabe",
+ dm1: "Ein Server in der Werkstatt, Arbeitsplätze im lokalen Netz", dm2: "TV-Seite wechselt automatisch, ohne Anmeldung", dm3: "Tägliche Sicherung, zusätzliche Kopie auf anderes Laufwerk / Google Drive", dm4: "Mehrmandantensystem: eine Seite je Firma",
+ kH: "Das ist Kiko – die neue Kollegin der Qualitätssicherung", kP: "Das Ergebnis ist schon von Weitem zu sehen.", k1: "i.O.", k2: "n.i.O.", k3: "Teil fertig geprüft", k4: "Prüfmittel läuft bald ab",
+ gH: "Preise", gP: "Pro Computer mit installierter Software. Der Server ist kostenlos.",
+ p1: "Test", p1g: "Kostenlos", p1p: "3 Tage, alle Funktionen.", p2: "Abonnement", p2p: "1, 3 oder 12 Monate. Updates kostenlos.", p3: "Kauflizenz", p3p: "Einmal zahlen, läuft nie ab.", lienHe: "Angebot auf Anfrage",
+ tH: "Kostenlos testen", t1: "Herunterladen", t1p: "Benötigte Programme auf der Download-Seite wählen", t2: "Installieren", t2p: "Windows 10 / 11, etwa 1 Minute, ohne Administratorrechte", t3: "3 Tage testen", t3p: "Alle Funktionen", t4: "Aktivieren", t4p: "Maschinencode senden, Aktivierungscode erhalten", tai: "Neueste Installationsprogramme herunterladen",
+ q1: "Welchen Computer brauche ich?", a1: "Einen normalen PC mit Windows 10 / 11. Sonst nichts zu installieren.",
+ q2: "Ist Internet nötig?", a2: "Nein. Die Software läuft im lokalen Werkstattnetz; auch die Aktivierung geht offline. Mit Internet genügt ein Klick zum Aktualisieren.",
+ q3: "Gehen Daten verloren, wenn ein PC ausfällt?", a3: "Der Server sichert täglich und kopiert auf ein anderes Laufwerk oder Google Drive.",
+ q4: "Funktioniert es mit meinen Prüfmitteln?", a4: "Ja: Werte eintippen oder Prüfmittel per Kabel / USB anschließen, damit sie automatisch ankommen.",
+ q5: "Welche Sprachen?", a5: "10 Sprachen: Vietnamesisch, Englisch, Chinesisch, Japanisch, Koreanisch, Spanisch, Französisch, Deutsch, Portugiesisch (Brasilien), Russisch – im Programm umschaltbar.",
+ q6: "Wie funktioniert die Lizenz?", a6: "Jeder Aktivierungscode gilt für einen Computer: befristetes Abonnement oder Kauflizenz. Bei Ablauf bleiben die Daten unberührt.",
+ zalo: "Schreiben Sie uns auf Zalo: Angebot, Aktivierungscode",
+ lienHeChu: "Kontakt" },
+"pt-BR": { ten: "Português (Brasil)",
+ m1: "Software", m2: "Como funciona", m4: "Preços", m5: "Perguntas", thu: "Teste grátis",
+ h1: "Software para oficinas de usinagem de precisão",
+ hp: "Inspeção, preparação CNC, programação de usinagem e acompanhamento da produção em um só sistema. Escaneie o PO e comece – aprovado ou NG na hora, andamento na TV da oficina.",
+ b1: "Teste grátis por 3 dias", b2: "Ver o software",
+ s1: "programas que trabalham juntos", s2: "idiomas", s3: "dias de teste grátis",
+ spH: "Software Dreams", spP: "Use cada programa sozinho ou em conjunto – dados compartilhados, sem redigitar.",
+ iTen: "Software de inspeção", iCho: "Para inspetores e o setor de qualidade.",
+ i1: "Escanear PO → o desenho certo, as cotas a medir", i2: "Luz verde / amarela / vermelha, NG exige nova medição, sugestões", i3: "Bloqueia instrumentos com calibração vencida", i4: "Cg / Cgk, Gauge R&R, gráficos de controle CEP", i5: "Histórico, relatórios, etiquetas de lote",
+ sTen: "Software de preparação CNC", sCho: "Para operadores CNC e programadores CAM.",
+ s1a: "Escanear PO → quantas fixações, qual face primeiro", s2a: "G54, posicionamento 3-2-1, calços, dispositivos, ferramentas por fixação", s3a: "O plano de fixação precisa ser aprovado antes do uso", s4a: "Imprima a folha de preparação para a máquina",
+ gTen: "Software de programação (CAM)", gCho: "Para programadores CNC e de chapas.",
+ g1: "Turn, Mill: programas de torneamento e fresamento CNC", g2: "Bend: planificação, força de dobra", g3: "Punch, Cut: puncionadeira, corte a laser / plasma", g4: "Stamp: ferramentas de corte · Wire: eletroerosão a fio",
+ mTen: "Servidor e acompanhamento da produção", mCho: "Para gestores da oficina.",
+ mo1: "Várias estações compartilham os dados", mo2: "Tela de TV: WIP, INPUT, OUTPUT, andamento dos PO", mo3: "Backup diário automático, inicia com o computador", mo4: "Botão \"Verificar atualizações\" em todos os programas",
+ xem: "Ver detalhes →",
+ lH: "Como funciona na oficina", lP: "Um código de PO acompanha tudo, da programação à tela do gestor.",
+ l1: "Programação", l1p: "Machining cria o programa CNC", l2: "Escanear PO", l2p: "Crachá + folha de PO, sem digitar", l3: "Preparação", l3p: "Como fixar, quais ferramentas, G54", l4: "Inspeção", l4p: "Aprovado / NG na hora, NG é medido de novo", l5: "TV da oficina", l5p: "Andamento, WIP, peças NG em tempo real",
+ di1: "Sugere instrumentos pela tolerância; zerar com padrão em tolerâncias apertadas", di2: "Lê os valores direto do instrumento por cabo / USB", di3: "Aprovação da primeira peça, frequência pela estabilidade da máquina", di4: "Capacidade do instrumento: Cg / Cgk, Gauge R&R (ANOVA)", di5: "Gráfico I-MR com regras Western Electric: veja a deriva antes das peças NG", di6: "Registros não podem ser alterados ou apagados às escondidas; log completo",
+ anhDo: "Tela do Dreams Inspect: medição NG, luz vermelha, sugestões (dados de teste)", kikoChao: "Kiko, a mascote da Dreams, acenando",
+ ds1: "Folhas de preparação pelo princípio de posicionamento 3-2-1", ds2: "Dispositivos, calços e ferramentas por máquina", ds3: "Quem elabora e quem aprova são pessoas diferentes – sem programa errado", ds4: "Fresadoras e tornos",
+ dg1: "Um programa, 7 abas: Turn, Mill, Bend, Punch, Stamp, Cut, Wire", dg2: "Programas para Fanuc e Siemens (torneamento, fresamento); código 3B e ISO (fio)", dg3: "Exporta DXF de chapa para corte a laser", dg4: "Toda fórmula e comando cita a fonte",
+ dm1: "Um servidor na oficina, estações na rede local", dm2: "A página da TV alterna sozinha, sem login", dm3: "Backup diário, cópia extra em outro disco / Google Drive", dm4: "Sistema multiempresa: uma página por empresa",
+ kH: "Conheça a Kiko – nova colega da qualidade", kP: "Veja o resultado de longe.", k1: "Aprovado", k2: "NG", k3: "Peça concluída", k4: "Instrumento perto do vencimento",
+ gH: "Preços", gP: "Por computador com o software instalado. O servidor é gratuito.",
+ p1: "Teste", p1g: "Grátis", p1p: "3 dias, todas as funções.", p2: "Assinatura", p2p: "1, 3 ou 12 meses. Atualizações grátis.", p3: "Licença perpétua", p3p: "Paga uma vez, nunca expira.", lienHe: "Solicite um orçamento",
+ tH: "Teste grátis", t1: "Baixar", t1p: "Escolha os programas na página de download", t2: "Instalar", t2p: "Windows 10 / 11, cerca de 1 minuto, sem direitos de administrador", t3: "Teste por 3 dias", t3p: "Todas as funções", t4: "Ativar", t4p: "Envie o código da máquina, receba o código de ativação", tai: "Baixar os instaladores mais recentes",
+ q1: "Que computador é preciso?", a1: "Um PC comum com Windows 10 / 11. Nada mais para instalar.",
+ q2: "Precisa de internet?", a2: "Não é obrigatório. O software roda na rede local da oficina; a ativação também é offline. Com internet, atualizar é um clique.",
+ q3: "Os dados se perdem se um computador quebrar?", a3: "O servidor faz backup diário e copia para outro disco ou Google Drive.",
+ q4: "Funciona com meus instrumentos atuais?", a4: "Sim: digite os valores ou conecte o instrumento por cabo / USB para entrada automática.",
+ q5: "Quais idiomas?", a5: "10 idiomas: vietnamita, inglês, chinês, japonês, coreano, espanhol, francês, alemão, português (Brasil), russo – troque dentro do programa.",
+ q6: "Como funciona a licença?", a6: "Cada código de ativação vale para um computador: assinatura com prazo ou licença perpétua. Os dados não são afetados no vencimento.",
+ zalo: "Fale conosco pelo Zalo: orçamento, código de ativação",
+ lienHeChu: "Contato" },
+ru: { ten: "Русский",
+ m1: "Программы", m2: "Как это работает", m4: "Цены", m5: "Вопросы", thu: "Попробовать",
+ h1: "Программы для цехов точной механообработки",
+ hp: "Контроль, наладка ЧПУ, программирование обработки и отслеживание производства в одной системе. Отсканируйте PO и работайте – годно или брак сразу, ход работ на телевизоре цеха.",
+ b1: "3 дня бесплатно", b2: "Смотреть программы",
+ s1: "программы работают вместе", s2: "языков", s3: "дня бесплатного пробного периода",
+ spH: "Программы Dreams", spP: "Используйте по отдельности или вместе – общие данные, без повторного ввода.",
+ iTen: "Программа контроля", iCho: "Для контролёров и ОТК.",
+ i1: "Скан PO → нужный чертёж, нужные размеры для измерения", i2: "Зелёный / жёлтый / красный, брак требует перемера, советы по устранению", i3: "Блокирует средства измерения с истёкшей поверкой", i4: "Cg / Cgk, Gauge R&R, контрольные карты SPC", i5: "История, отчёты, ярлыки партий",
+ sTen: "Программа наладки ЧПУ", sCho: "Для операторов ЧПУ и программистов CAM.",
+ s1a: "Скан PO → сколько установов, какую сторону первой", s2a: "G54, базирование 3-2-1, подкладки, приспособления, инструмент для каждого установа", s3a: "План наладки используется только после утверждения", s4a: "Печать карты наладки для станка",
+ gTen: "Программа программирования обработки (CAM)", gCho: "Для программистов ЧПУ и листовой обработки.",
+ g1: "Turn, Mill: программы токарной и фрезерной обработки ЧПУ", g2: "Bend: развёртка, усилие гибки", g3: "Punch, Cut: вырубка, лазерная / плазменная резка", g4: "Stamp: вырубные штампы · Wire: проволочная электроэрозия",
+ mTen: "Сервер и отслеживание производства", mCho: "Для руководителей цеха.",
+ mo1: "Несколько рабочих мест с общими данными", mo2: "Экран ТВ: WIP, INPUT, OUTPUT, ход PO", mo3: "Ежедневное автокопирование, запуск вместе с ПК", mo4: "Кнопка «Проверить обновления» в каждой программе",
+ xem: "Подробнее →",
+ lH: "Как это работает в цехе", lP: "Один код PO проходит путь от программирования до экрана руководителя.",
+ l1: "Программирование", l1p: "Machining создаёт программу ЧПУ", l2: "Скан PO", l2p: "Пропуск + лист PO, без ввода вручную", l3: "Наладка", l3p: "Как закрепить, какой инструмент, G54", l4: "Контроль", l4p: "Годно / брак сразу, брак перемеряется", l5: "ТВ цеха", l5p: "Ход работ, WIP, брак в реальном времени",
+ di1: "Подбор средства измерения по допуску; обнуление по эталону при малых допусках", di2: "Считывает значения прямо с инструмента по кабелю / USB", di3: "Утверждение первой детали, частота контроля по стабильности станка", di4: "Пригодность средств измерения: Cg / Cgk, Gauge R&R (ANOVA)", di5: "Карта I-MR с правилами Western Electric: видно дрейф до появления брака", di6: "Записи нельзя тайно изменить или удалить; полный журнал",
+ anhDo: "Экран Dreams Inspect: брак при измерении, красный сигнал, советы (тестовые данные)", kikoChao: "Кико, талисман Dreams, машет рукой",
+ ds1: "Карты наладки по принципу базирования 3-2-1", ds2: "Приспособления, подкладки и инструмент по станкам", ds3: "Составитель и утверждающий – разные люди: без ошибочных программ", ds4: "Фрезерные и токарные станки",
+ dg1: "Одна программа, 7 вкладок: Turn, Mill, Bend, Punch, Stamp, Cut, Wire", dg2: "Программы для Fanuc и Siemens (точение, фрезерование); код 3B и ISO (проволока)", dg3: "Экспорт DXF листа для лазерной резки", dg4: "Каждая формула и команда со ссылкой на источник",
+ dm1: "Один сервер в цехе, рабочие места в локальной сети", dm2: "Страница ТВ листается сама, без входа", dm3: "Ежедневная копия, дополнительно на другой диск / Google Drive", dm4: "Система для многих предприятий: своя страница для каждого",
+ kH: "Знакомьтесь, Кико – новая коллега ОТК", kP: "Результат виден издалека.", k1: "Годно", k2: "Брак", k3: "Деталь проверена", k4: "Срок поверки скоро истекает",
+ gH: "Цены", gP: "За каждый компьютер с установленной программой. Сервер бесплатно.",
+ p1: "Пробный период", p1g: "Бесплатно", p1p: "3 дня, все функции.", p2: "Подписка", p2p: "1, 3 или 12 месяцев. Обновления бесплатно.", p3: "Бессрочная лицензия", p3p: "Разовая оплата, без срока.", lienHe: "Цена по запросу",
+ tH: "Бесплатный пробный период", t1: "Скачать", t1p: "Выберите нужные программы на странице загрузки", t2: "Установить", t2p: "Windows 10 / 11, около 1 минуты, без прав администратора", t3: "3 дня пробно", t3p: "Все функции", t4: "Активировать", t4p: "Отправьте код компьютера, получите код активации", tai: "Скачать последние установщики",
+ q1: "Какой нужен компьютер?", a1: "Обычный ПК с Windows 10 / 11. Больше ничего устанавливать не нужно.",
+ q2: "Нужен ли интернет?", a2: "Не обязательно. Программы работают в локальной сети цеха; активация тоже без интернета. С интернетом обновление – одной кнопкой.",
+ q3: "Пропадут ли данные, если сломается ПК?", a3: "Сервер ежедневно делает копию и сохраняет её на другой диск или Google Drive.",
+ q4: "Подойдут ли мои средства измерения?", a4: "Да: ввод вручную или подключение по кабелю / USB для автоматического ввода.",
+ q5: "Какие языки?", a5: "10 языков: вьетнамский, английский, китайский, японский, корейский, испанский, французский, немецкий, португальский (Бразилия), русский – переключаются в программе.",
+ q6: "Как устроена лицензия?", a6: "Каждый код активации – для одного компьютера: подписка на срок или бессрочная лицензия. По окончании срока данные не затрагиваются.",
+ zalo: "Напишите нам в Zalo: цена, код активации",
+ lienHeChu: "Контакты" },
+};
+
+const sel = document.getElementById("nn");
+for (const [ma, d] of Object.entries(T)) sel.add(new Option(d.ten, ma));
+
+// localStorage có thể bị chặn (trình duyệt riêng tư, file mở trực tiếp) – không để trang lỗi.
+function docLuu() { try { return localStorage.getItem("nn"); } catch { return null; } }
+function ghiLuu(v) { try { localStorage.setItem("nn", v); } catch { } }
+
+function chonNgonNgu() {
+  const luu = docLuu();
+  if (luu && T[luu]) return luu;
+  for (const l of navigator.languages || [navigator.language || "vi"]) {
+    if (T[l]) return l;
+    const goc = l.split("-")[0];
+    const k = Object.keys(T).find(x => x.split("-")[0] === goc);
+    if (k) return k;
+  }
+  return "vi";
+}
+
+function dat(ma) {
+  const d = T[ma];
+  document.documentElement.lang = ma;
+  document.querySelectorAll("[data-t]").forEach(e => { e.textContent = d[e.dataset.t] ?? T.vi[e.dataset.t]; });
+  document.querySelectorAll("[data-alt]").forEach(e => { e.alt = d[e.dataset.alt] ?? T.vi[e.dataset.alt]; });
+  document.title = "Dreams – " + d.h1;
+  const lh = document.getElementById("lien-he");
+  if (lh.dataset.co) lh.querySelector("b").textContent = d.lienHeChu;
+  sel.value = ma;
+}
+
+sel.addEventListener("change", () => { ghiLuu(sel.value); dat(sel.value); });
+dat(chonNgonNgu());
+</script>
+</body>
+</html>
