@@ -93,11 +93,78 @@
   footer .khung { display: flex; gap: 30px; flex-wrap: wrap; justify-content: space-between; }
   footer a { color: #fff; }
 
+
+  /* ---- dải dùng thử + chân trang nhiều cột (kiểu trang hãng dụng cụ) ---- */
+  .dai-dk { background: #E9E1D0; color: #2B2417; }
+  .dai-dk .khung { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding-top: 26px; padding-bottom: 26px; }
+  .dai-dk a { display: flex; gap: 16px; align-items: center; text-decoration: none; }
+  .dai-dk svg { flex: none; width: 40px; height: 40px; }
+  .dai-dk b { display: block; text-transform: uppercase; font-size: 15px; letter-spacing: .3px; }
+  .dai-dk b::after { content: " ›"; }
+  .dai-dk a:hover b { text-decoration: underline; }
+  footer.chan { background: #1C2733; color: #C9D3DE; padding: 40px 0 90px; font-size: 15px; }
+  footer.chan a { color: #fff; text-decoration: none; }
+  footer.chan a:hover { text-decoration: underline; }
+  .chan-tren { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .chan-trai { display: flex; flex-direction: column; gap: 10px; }
+  .chan-trai .logo { color: #fff; }
+  .chan-trai .logo span.dau { background: #fff; color: #1C2733; }
+  .chan-trai .ten { margin-top: auto; }
+  .mxh { display: flex; gap: 18px; margin-top: 6px; }
+  .mxh svg { width: 24px; height: 24px; fill: #fff; display: block; }
+  footer.chan details { background: none; border: 0; border-bottom: 1px solid #3A4757; border-radius: 0; padding: 0; margin: 0; }
+  footer.chan summary { list-style: none; color: #fff; font-weight: 700; text-transform: uppercase; letter-spacing: .3px; padding: 18px 0; display: flex; justify-content: space-between; }
+  footer.chan summary::-webkit-details-marker { display: none; }
+  footer.chan summary::after { content: ""; width: 9px; height: 9px; border-right: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(45deg); margin: 2px 6px 0 0; transition: transform .2s; }
+  footer.chan details[open] summary::after { transform: rotate(-135deg); margin-top: 8px; }
+  footer.chan details ul { list-style: none; margin: 0; padding: 0 0 16px; display: grid; gap: 8px; }
+  footer.chan details button { all: unset; cursor: pointer; color: #fff; }
+  footer.chan details button:hover { text-decoration: underline; }
+  .gop { display: flex; gap: 14px; align-items: flex-start; margin-top: 22px; }
+  .gop svg { flex: none; width: 26px; height: 26px; stroke: #fff; fill: none; stroke-width: 1.8; }
+  .gop b { display: block; color: #fff; text-transform: uppercase; letter-spacing: .3px; }
+  .gop span::after { content: " ›"; }
+  .chan-duoi { display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center; border-top: 1px solid #3A4757; margin-top: 30px; padding-top: 20px; }
+  .chon-nn { display: flex; align-items: center; gap: 8px; background: #000; border-radius: 4px; padding: 6px 12px; }
+  .chon-nn svg { width: 18px; height: 18px; stroke: #fff; fill: none; stroke-width: 1.6; }
+  .chon-nn select { background: #000; color: #fff; border: 0; font: inherit; font-size: 15px; cursor: pointer; }
+
+  /* ---- trợ lý hỏi đáp ---- */
+  .tl-nut { position: fixed; right: 20px; bottom: 20px; z-index: 30; display: flex; align-items: center; gap: 8px; background: var(--xanh); color: #fff; border: 0; border-radius: 999px; padding: 6px 18px 6px 6px; font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+  .tl-nut img { width: 40px; height: 40px; border-radius: 50%; background: #fff; }
+  .tl-khung { position: fixed; top: 0; right: 0; bottom: 0; z-index: 40; width: 400px; max-width: 100%; background: #F6F4EF; box-shadow: -6px 0 24px rgba(0,0,0,.18); display: none; flex-direction: column; }
+  .tl-khung.mo { display: flex; }
+  .tl-dau { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid #E2DDD2; }
+  .tl-dau img { width: 34px; height: 34px; }
+  .tl-dau b { flex: 1; }
+  .tl-dau button { border: 0; background: none; font-size: 24px; line-height: 1; cursor: pointer; color: var(--chu); padding: 4px 8px; }
+  .tl-noi { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .tl-tin { max-width: 88%; padding: 10px 14px; border-radius: 14px; font-size: 15px; line-height: 1.5; white-space: pre-line; }
+  .tl-tin.may { background: #fff; border: 1px solid #E2DDD2; align-self: flex-start; }
+  .tl-tin.nguoi { background: var(--xanh); color: #fff; align-self: flex-end; }
+  .tl-tin a { color: var(--tim); }
+  .tl-goi { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tl-goi button { border: 1px solid #C9C2B2; background: #fff; border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 14px; cursor: pointer; color: var(--chu); text-align: left; }
+  .tl-goi button:hover { border-color: var(--xanh); color: var(--xanh); }
+  .tl-nhap { display: flex; gap: 8px; padding: 12px 16px 6px; }
+  .tl-nhap input { flex: 1; min-width: 0; font: inherit; font-size: 15px; padding: 10px 14px; border: 1px solid #C9C2B2; border-radius: 999px; }
+  .tl-nhap button { border: 0; background: var(--xanh); color: #fff; border-radius: 999px; padding: 0 16px; font: inherit; font-size: 15px; cursor: pointer; }
+  .tl-ghi { font-size: 12.5px; color: var(--mo); padding: 0 18px 12px; }
+
   @media (max-width: 860px) {
     nav .menu { display: none; }
     .dau-trang h1 { font-size: 30px; }
     .dau-trang img { height: 200px; }
     .chi-tiet, .hai-cot { grid-template-columns: 1fr; }
+    .dai-dk .khung, .chan-tren { grid-template-columns: 1fr; }
+    .tl-nut span { display: none; }
+    .tl-nut { padding: 6px; }
+  }
+  @media (max-width: 480px) {
+    nav .khung { gap: 10px; }
+    .logo { font-size: 19px; }
+    nav select { max-width: 112px; }
+    nav .nut-nho { padding: 8px 10px; }
   }
 </style>
 </head>
@@ -304,16 +371,69 @@
     <details><summary data-t="q4"></summary><p data-t="a4"></p></details>
     <details><summary data-t="q5"></summary><p data-t="a5"></p></details>
     <details><summary data-t="q6"></summary><p data-t="a6"></p></details>
+    <details><summary data-t="q7"></summary><p data-t="a7"></p></details>
+    <details><summary data-t="q8"></summary><p data-t="a8"></p></details>
+    <details><summary data-t="q9"></summary><p data-t="a9"></p></details>
+    <details><summary data-t="q10"></summary><p data-t="a10"></p></details>
   </div>
 </section>
 
-<footer>
+<section class="dai-dk">
   <div class="khung">
-    <div><b style="color:#fff;font-size:18px">Dreams</b><br><span data-t="h1"></span></div>
-    <div id="lien-he" data-co="1"><b>Liên hệ</b><br>Facebook: <a href="https://www.facebook.com/phamhuy22011999" target="_blank" rel="noopener">facebook.com/phamhuy22011999</a><br>Email: <a href="mailto:jazzistdawn@gmail.com">jazzistdawn@gmail.com</a></div>
-    <div><a href="https://github.com/jazzistdawn-droid/jazzistdawn/releases/latest" data-t="tai"></a><br>© 2026 Dreams</div>
+    <a href="#dung-thu">
+      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><circle cx="20" cy="20" r="18"/><path d="M20 10v15M13 19l7 7 7-7M12 30h16"/></svg>
+      <div><b data-t="tH"></b><span data-t="p1p"></span></div>
+    </a>
+    <a href="https://www.facebook.com/phamhuy22011999" target="_blank" rel="noopener">
+      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="9" width="34" height="23" rx="2"/><path d="M4 10l16 12 16-12"/></svg>
+      <div><b data-t="bdH2"></b><span data-t="bdP2"></span></div>
+    </a>
+  </div>
+</section>
+
+<footer class="chan">
+  <div class="khung chan-tren">
+    <div class="chan-trai">
+      <a class="logo" href="#"><span class="dau">D</span>Dreams</a>
+      <span data-t="h1"></span>
+      <div class="ten"><span data-t="lienHeChu"></span>: <a href="https://www.facebook.com/phamhuy22011999" target="_blank" rel="noopener">facebook.com/phamhuy22011999</a><br>Email: <a href="mailto:jazzistdawn@gmail.com">jazzistdawn@gmail.com</a></div>
+      <div class="mxh">
+        <a href="https://www.facebook.com/phamhuy22011999" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg></a>
+        <a href="https://github.com/jazzistdawn-droid/jazzistdawn/releases" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></a>
+        <a href="mailto:jazzistdawn@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zm2 2v.5l8 5.5 8-5.5V7zm16 2.9-8 5.5-8-5.5V17h16z"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <details><summary data-t="m1"></summary><ul>
+        <li><a href="#do-kiem">Dreams Inspect</a></li><li><a href="#ga-dat">Dreams Setup</a></li>
+        <li><a href="#gia-cong">Dreams Machining</a></li><li><a href="#may-chu">Dreams Monitor</a></li></ul></details>
+      <details><summary data-t="ftHT"></summary><ul>
+        <li><a href="#hoi-dap" data-t="m5"></a></li><li><button type="button" class="mo-tro-ly" data-t="trMo"></button></li>
+        <li><a href="https://www.facebook.com/phamhuy22011999" target="_blank" rel="noopener">Facebook</a></li><li><a href="mailto:jazzistdawn@gmail.com">Email</a></li></ul></details>
+      <details><summary data-t="ftTai"></summary><ul>
+        <li><a href="https://github.com/jazzistdawn-droid/jazzistdawn/releases/latest" data-t="tai"></a></li><li><a href="#dung-thu" data-t="tH"></a></li>
+        <li><a href="#bang-gia" data-t="m4"></a></li><li><a href="https://github.com/jazzistdawn-droid/jazzistdawn/releases" target="_blank" rel="noopener" data-t="ftPh"></a></li></ul></details>
+      <details><summary data-t="ftVe"></summary><ul>
+        <li><a href="#cach-hoat-dong" data-t="m2"></a></li><li><a href="#quy-trinh" data-t="m6"></a></li><li><a href="#kiko">Kiko</a></li></ul></details>
+      <a class="gop" id="gop-y" href="mailto:jazzistdawn@gmail.com">
+        <svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>
+        <div><b data-t="gopH"></b><span data-t="gopP"></span></div>
+      </a>
+    </div>
+  </div>
+  <div class="khung chan-duoi">
+    <span>© 2026 Dreams</span>
+    <label class="chon-nn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c3 3 3 17 0 20M12 2c-3 3-3 17 0 20"/></svg><select id="nn2" aria-label="Language"></select></label>
   </div>
 </footer>
+
+<button type="button" class="tl-nut mo-tro-ly" aria-haspopup="dialog"><img src="kiko-chao.svg" alt=""><span data-t="trMo"></span></button>
+<aside class="tl-khung" id="tro-ly" role="dialog" aria-labelledby="tl-ten">
+  <div class="tl-dau"><img src="kiko-chao.svg" alt=""><b id="tl-ten" data-t="trTen"></b><button type="button" id="tl-dong">×</button></div>
+  <div class="tl-noi" id="tl-noi" aria-live="polite"></div>
+  <form class="tl-nhap" id="tl-form"><input id="tl-o" autocomplete="off"><button type="submit" data-t="trGui"></button></form>
+  <div class="tl-ghi" data-t="trGhiChu"></div>
+</aside>
 
 <script>
 const T = {
@@ -353,6 +473,7 @@ vi: { ten: "Tiếng Việt",
  fb: "Nhắn Facebook: báo giá, mã kích hoạt",
  hl1: "Dung sai rõ ràng:", hl1p: "giới hạn trên / dưới, dải dung sai hiện ngay khi chọn kích thước.", hl2: "Đo ở đâu, đo thế nào:", hl2p: "vị trí đo, cách đo và dụng cụ nên dùng theo dung sai.", hl3: "Chặn dụng cụ sai:", hl3p: "sai loại, độ chia không đủ, ngoài dải đo hay quá hạn hiệu chuẩn đều không cho đo.", hl4: "Nhập số nhanh:", hl4p: "gõ tay hoặc nhận thẳng từ dụng cụ đo qua cáp / USB.", hl5: "Kết quả tức thì:", hl5p: "đèn xanh / vàng / đỏ, NG bắt đo lại, gợi ý xử lý; Kiko cho thấy kết quả từ xa.", 
   m6: "Quy trình", bvH: "Thả bản vẽ vào – các khâu tự nối với nhau", bvP: "Một bản vẽ PDF đi suốt từ lập trình, gá đặt, đo kiểm đến màn hình quản lý. Không nhập lại số liệu.", bv1: "Bản vẽ PDF", bv1p: "Kéo thả vào: tự đọc kích thước, dung sai, vật liệu, đánh số bóng", bv2: "Người xác nhận", bv2p: "Tích “Đúng” từng kích thước – phần mềm không tự đoán", bv3: "Chương trình CNC", bv3p: "Machining lập quy trình, chế độ cắt an toàn, chương trình tiện / phay", bv4: "Cách gá đặt", bv4p: "Setup: gá mấy lần, mặt nào trước, định vị 3-2-1, G54, dao", bv5: "Đo kiểm", bv5p: "Inspect: kế hoạch đo lấy đúng dung sai trên bản vẽ, cùng số bóng", bv6: "Theo dõi", bv6p: "Monitor: tiến độ từng PO, hàng dở dang, NG trên tivi xưởng", mucH: "Chọn mức phù hợp với xưởng", mucP: "Bắt đầu nhỏ, mở rộng khi cần – dữ liệu giữ nguyên.", mc1: "Xưởng nhỏ", mc1p: "1–3 máy, chủ xưởng tự quản lý", mc1a: "Mỗi phần mềm chạy riêng trên một máy tính", mc1b: "Bản vẽ → chương trình → gá → đo", mc1c: "In phiếu sản xuất giấy, chưa cần máy quét", mc2: "Xưởng vừa", mc2p: "Nhiều đơn hàng chạy cùng lúc", mc2a: "Phiếu sản xuất có mã QR, quét VÀO / RA từng khâu", mc2b: "Web theo dõi sản xuất trong mạng nội bộ", mc2c: "Nối thước cặp, panme vào máy tính qua cáp USB", mc3: "Xưởng lớn – hệ thống như tập đoàn", mc3p: "Nhiều khâu, nhiều quản lý", mc3a: "Máy chủ Dreams Monitor, mạng LAN nối máy trạm ở từng khâu", mc3b: "Quản lý xem tiến độ, WIP, NG trên tivi và máy tính văn phòng", mc3c: "Nhiều nhà máy: mỗi nơi một trang theo dõi riêng", wH: "Web theo dõi sản xuất – Dreams Monitor", wP: "Mở trình duyệt trên tivi hoặc máy tính trong xưởng, vào địa chỉ máy chủ (ví dụ http://192.168.1.10:5080). Không cần cài thêm, chỉ chạy trong mạng nội bộ của xưởng.", anhWeb: "Web theo dõi sản xuất Dreams Monitor (dữ liệu thử)",
+ bdH2: "Nhận tin bản mới", bdP2: "Nhắn Facebook để được báo khi có bản mới và tính năng mới.", ftHT: "Hỗ trợ", ftTai: "Tải về & bảng giá", ftVe: "Về Dreams", ftPh: "Các bản đã phát hành", gopH: "Hãy giúp chúng tôi cải thiện trang web", gopP: "Gửi góp ý hoặc ý tưởng của bạn", gopMail: "Góp ý trang giới thiệu Dreams", trTen: "Trợ lý Dreams", trChao: "Xin chào! Hỏi mình về phần mềm Dreams, hoặc bấm một câu gợi ý:", trNhap: "Nhập câu hỏi…", trGui: "Gửi", trKhong: "Mình chưa có câu trả lời cho câu này. Bạn nhắn Facebook hoặc email để người phụ trách trả lời nhé.", trGhiChu: "Trả lời từ bộ hỏi đáp soạn sẵn – không phải AI.", trMo: "Hỏi trợ lý", trDong: "Đóng", q7: "Có những phần mềm nào?", a7: "4 phần mềm: Dreams Inspect (đo kiểm), Dreams Setup (gá đặt CNC), Dreams Machining (lập trình gia công: tiện, phay, chấn, đột, cắt laser / plasma, dập, cắt dây) và Dreams Monitor (máy chủ và web theo dõi sản xuất).", q8: "Giá bao nhiêu?", a8: "Tính theo từng máy tính cài phần mềm, máy chủ không tính phí. Có thuê bao 1, 3, 12 tháng hoặc mua đứt. Nhắn Facebook để nhận báo giá.", q9: "Dùng thử thế nào?", a9: "Tải bộ cài mới nhất, cài trên Windows 10 / 11 (khoảng 1 phút), dùng thử 3 ngày đủ mọi chức năng. Muốn dùng tiếp thì gửi mã máy để nhận mã kích hoạt.", q10: "Phần mềm có tự viết chương trình CNC từ bản vẽ không?", a10: "Có: thả bản vẽ PDF vào, phần mềm đọc kích thước và dung sai; người dùng kiểm và tích “Đúng” từng kích thước, rồi Dreams Machining lập chương trình tiện / phay. Phần mềm không tự đoán – luôn có người xác nhận.",
  lienHeChu: "Liên hệ" },
 en: { ten: "English",
  m1: "Software", m2: "How it works", m4: "Pricing", m5: "FAQ", thu: "Free trial",
@@ -390,6 +511,7 @@ en: { ten: "English",
  fb: "Message us on Facebook: quote, activation code",
  hl1: "Clear tolerance:", hl1p: "upper / lower limits and tolerance band appear as soon as you pick a dimension.", hl2: "Where and how to measure:", hl2p: "measuring location, method and the right gauge for the tolerance.", hl3: "Wrong gauges blocked:", hl3p: "wrong type, too coarse, out of range or past calibration – measuring is not allowed.", hl4: "Fast data entry:", hl4p: "type the value or send it straight from the gauge via cable / USB.", hl5: "Instant result:", hl5p: "green / yellow / red light, NG must be re-measured, fix suggestions; Kiko shows the result from afar.", 
   m6: "Workflow", bvH: "Drop in a drawing – every step connects", bvP: "One PDF drawing flows through programming, fixturing and inspection to the manager's screen. No data entered twice.", bv1: "PDF drawing", bv1p: "Drag & drop: dimensions, tolerances and material are read and ballooned", bv2: "You confirm", bv2p: "Tick “Correct” for each dimension – the software never guesses", bv3: "CNC program", bv3p: "Machining builds the process, safe cutting data, turning / milling programs", bv4: "Fixturing", bv4p: "Setup: how many setups, which face first, 3-2-1 locating, G54, tools", bv5: "Inspection", bv5p: "Inspect: measurement plan with the drawing's tolerances, same balloon numbers", bv6: "Tracking", bv6p: "Monitor: progress of every PO, WIP and NG on the shop TV", mucH: "Choose the level that fits your shop", mucP: "Start small, grow when needed – your data stays.", mc1: "Small shop", mc1p: "1–3 machines, owner-managed", mc1a: "Each program runs on its own PC", mc1b: "Drawing → program → setup → inspection", mc1c: "Paper job sheets, no scanner needed yet", mc2: "Mid-size shop", mc2p: "Many orders running at once", mc2a: "Job sheets with QR codes, scan IN / OUT at each step", mc2b: "Production tracking web on the local network", mc2c: "Calipers and micrometers connected by USB cable", mc3: "Large plant – group-style system", mc3p: "Many steps, many managers", mc3a: "Dreams Monitor server, LAN linking workstations at every step", mc3b: "Managers see progress, WIP and NG on TVs and office PCs", mc3c: "Several plants: each with its own tracking page", wH: "Production tracking web – Dreams Monitor", wP: "Open a browser on a TV or PC in the shop and go to the server address (e.g. http://192.168.1.10:5080). Nothing to install; it runs only on your local network.", anhWeb: "Dreams Monitor production tracking web (sample data)",
+ bdH2: "Get new-version news", bdP2: "Message us on Facebook to hear about new versions and features.", ftHT: "Support", ftTai: "Download & pricing", ftVe: "About Dreams", ftPh: "All releases", gopH: "Help us improve this website", gopP: "Send us feedback or your ideas", gopMail: "Feedback on the Dreams website", trTen: "Dreams assistant", trChao: "Hi! Ask me about Dreams software, or tap a suggested question:", trNhap: "Type your question…", trGui: "Send", trKhong: "I don't have an answer for that yet. Message us on Facebook or by email and we'll get back to you.", trGhiChu: "Answers come from a prepared FAQ – not AI.", trMo: "Ask the assistant", trDong: "Close", q7: "Which programs are included?", a7: "Four programs: Dreams Inspect (inspection), Dreams Setup (CNC setup), Dreams Machining (CNC programming: turning, milling, bending, punching, laser / plasma cutting, stamping, wire EDM) and Dreams Monitor (server and production-tracking web page).", q8: "How much does it cost?", a8: "Priced per computer that runs the software; the server is free. Subscriptions of 1, 3 or 12 months, or a one-time purchase. Message us on Facebook for a quote.", q9: "How do I try it?", a9: "Download the latest installer and install it on Windows 10 / 11 (about 1 minute). The 3-day trial has every feature. To keep using it, send your machine code to get an activation code.", q10: "Can it write the CNC program from a drawing?", a10: "Yes: drop in a PDF drawing and the software reads dimensions and tolerances; you check them and tick “Correct” for each one, then Dreams Machining creates the turning / milling program. The software never guesses – a person always confirms.",
  lienHeChu: "Contact" },
 "zh-CN": { ten: "简体中文",
  m1: "软件", m2: "工作方式", m4: "价格", m5: "常见问题", thu: "免费试用",
@@ -427,6 +549,7 @@ en: { ten: "English",
  fb: "通过 Facebook 联系：报价、激活码",
  hl1: "公差一目了然：", hl1p: "选择尺寸后立即显示上下限和公差带。", hl2: "测量位置与方法：", hl2p: "测量位置、测量方法以及适合该公差的量具。", hl3: "拦截错误量具：", hl3p: "类型错误、分辨率不足、超出量程或超过校准期均禁止测量。", hl4: "快速录入：", hl4p: "手动输入，或通过数据线 / USB 直接从量具传入。", hl5: "即时结果：", hl5p: "绿 / 黄 / 红灯，不良必须复测并给出处理建议；Kiko 远远就能看到结果。", 
   m6: "工作流程", bvH: "放入图纸 – 各环节自动衔接", bvP: "一份 PDF 图纸贯穿编程、装夹、检测直到管理屏幕，数据无需重复录入。", bv1: "PDF 图纸", bv1p: "拖放即可：自动读取尺寸、公差、材料并标注气泡号", bv2: "人工确认", bv2p: "逐个尺寸勾选“正确” – 软件绝不猜测", bv3: "CNC 程序", bv3p: "Machining 生成工艺、安全切削参数、车削 / 铣削程序", bv4: "装夹方式", bv4p: "Setup：装夹几次、先加工哪一面、3-2-1 定位、G54、刀具", bv5: "检测", bv5p: "Inspect：检测计划直接采用图纸公差，气泡号一致", bv6: "跟踪", bv6p: "Monitor：每张 PO 的进度、在制品、不良品显示在车间电视上", mucH: "选择适合工厂的级别", mucP: "从小处开始，需要时再扩展 – 数据保持不变。", mc1: "小型车间", mc1p: "1–3 台机床，老板自己管理", mc1a: "每个软件在一台电脑上独立运行", mc1b: "图纸 → 程序 → 装夹 → 检测", mc1c: "打印纸质生产单，暂不需要扫码枪", mc2: "中型工厂", mc2p: "多个订单同时生产", mc2a: "生产单带二维码，每道工序扫码进 / 出", mc2b: "局域网内的生产跟踪网页", mc2c: "卡尺、千分尺通过 USB 线连接电脑", mc3: "大型工厂 – 集团式系统", mc3p: "工序多，管理者多", mc3a: "Dreams Monitor 服务器，局域网连接各工序工作站", mc3b: "管理者在电视和办公电脑上查看进度、在制品、不良", mc3c: "多个工厂：各有独立的跟踪页面", wH: "生产跟踪网页 – Dreams Monitor", wP: "在车间的电视或电脑上打开浏览器，输入服务器地址（例如 http://192.168.1.10:5080）。无需安装，仅在工厂局域网内运行。", anhWeb: "Dreams Monitor 生产跟踪网页（示例数据）",
+ bdH2: "获取新版本消息", bdP2: "在 Facebook 给我们留言，新版本和新功能上线时通知您。", ftHT: "支持", ftTai: "下载与价格", ftVe: "关于 Dreams", ftPh: "所有发布版本", gopH: "帮助我们改进网站", gopP: "发送您的反馈或想法", gopMail: "关于 Dreams 网站的反馈", trTen: "Dreams 助手", trChao: "您好！可以问我关于 Dreams 软件的问题，或点击下面的建议问题：", trNhap: "输入您的问题…", trGui: "发送", trKhong: "暂时没有这个问题的答案。请通过 Facebook 或电子邮件联系我们，负责人会回复您。", trGhiChu: "回答来自预先整理的常见问题，不是 AI。", trMo: "询问助手", trDong: "关闭", q7: "包括哪些软件？", a7: "共 4 款：Dreams Inspect（检测）、Dreams Setup（CNC 装夹）、Dreams Machining（加工编程：车、铣、折弯、冲孔、激光/等离子切割、冲压、线切割）和 Dreams Monitor（服务器与生产跟踪网页）。", q8: "价格多少？", a8: "按安装软件的每台电脑计费，服务器免费。可按 1、3、12 个月订阅，或一次性买断。请在 Facebook 留言获取报价。", q9: "如何试用？", a9: "下载最新安装包，在 Windows 10 / 11 上安装（约 1 分钟），试用 3 天，功能齐全。如需继续使用，发送机器码即可获得激活码。", q10: "能根据图纸生成 CNC 程序吗？", a10: "可以：拖入 PDF 图纸，软件读取尺寸和公差；由您逐项检查并勾选“正确”，然后 Dreams Machining 生成车/铣程序。软件不会自行猜测，始终由人确认。",
  lienHeChu: "联系" },
 ja: { ten: "日本語",
  m1: "ソフトウェア", m2: "仕組み", m4: "価格", m5: "よくある質問", thu: "無料試用",
@@ -464,6 +587,7 @@ ja: { ten: "日本語",
  fb: "Facebook でお問い合わせ：見積り、アクティベーションコード",
  hl1: "公差がひと目で：", hl1p: "寸法を選ぶとすぐに上限・下限と公差幅を表示。", hl2: "どこを、どう測るか：", hl2p: "測定位置、測り方、公差に合った測定器を表示。", hl3: "誤った測定器をブロック：", hl3p: "種類違い、分解能不足、測定範囲外、校正期限切れは測定不可。", hl4: "素早い入力：", hl4p: "手入力、またはケーブル / USB で測定器から直接入力。", hl5: "結果がすぐ分かる：", hl5p: "緑 / 黄 / 赤ランプ、NG は再測定必須、対処の提案。キコで遠くからも結果が分かる。", 
   m6: "ワークフロー", bvH: "図面を入れるだけ – 全工程がつながる", bvP: "1枚のPDF図面が、プログラム作成・段取り・検査から管理画面まで流れます。データの二重入力なし。", bv1: "PDF図面", bv1p: "ドラッグ＆ドロップで寸法・公差・材質を読み取り、バルーン番号を付与", bv2: "人が確認", bv2p: "寸法ごとに「正しい」をチェック – ソフトは推測しません", bv3: "CNCプログラム", bv3p: "Machining が工程、安全な切削条件、旋削 / フライスのプログラムを作成", bv4: "段取り", bv4p: "Setup：段取り回数、加工面の順序、3-2-1位置決め、G54、工具", bv5: "検査", bv5p: "Inspect：図面の公差をそのまま使った検査計画、同じバルーン番号", bv6: "進捗管理", bv6p: "Monitor：各POの進捗、仕掛品、不良を工場のテレビに表示", mucH: "工場に合ったレベルを選ぶ", mucP: "小さく始めて必要に応じて拡張 – データはそのまま。", mc1: "小規模工場", mc1p: "機械1～3台、社長が自ら管理", mc1a: "各ソフトを1台のPCで単独使用", mc1b: "図面 → プログラム → 段取り → 検査", mc1c: "紙の作業指示書を印刷、スキャナーはまだ不要", mc2: "中規模工場", mc2p: "複数の受注を同時に生産", mc2a: "QRコード付き作業指示書、各工程で入 / 出をスキャン", mc2b: "社内LANの生産管理Webページ", mc2c: "ノギス・マイクロメータをUSBケーブルでPCに接続", mc3: "大規模工場 – グループ企業並みのシステム", mc3p: "工程も管理者も多い", mc3a: "Dreams Monitor サーバー、各工程の端末をLANで接続", mc3b: "管理者はテレビや事務所のPCで進捗・仕掛品・不良を確認", mc3c: "複数工場：工場ごとに専用の管理ページ", wH: "生産管理Web – Dreams Monitor", wP: "工場のテレビやPCでブラウザを開き、サーバーのアドレス（例：http://192.168.1.10:5080）を入力。インストール不要、社内LANのみで動作します。", anhWeb: "Dreams Monitor 生産管理Web（サンプルデータ）",
+ bdH2: "新バージョンのお知らせ", bdP2: "Facebook でメッセージをいただければ、新バージョンや新機能をお知らせします。", ftHT: "サポート", ftTai: "ダウンロードと価格", ftVe: "Dreams について", ftPh: "すべてのリリース", gopH: "サイト改善にご協力ください", gopP: "ご意見・アイデアをお送りください", gopMail: "Dreams サイトへのご意見", trTen: "Dreams アシスタント", trChao: "こんにちは！Dreams について質問するか、下の質問例を押してください：", trNhap: "質問を入力…", trGui: "送信", trKhong: "この質問への回答はまだありません。Facebook かメールでお問い合わせいただければ、担当者が回答します。", trGhiChu: "回答は用意された FAQ からのもので、AI ではありません。", trMo: "アシスタントに質問", trDong: "閉じる", q7: "どんなソフトがありますか？", a7: "4 つのソフトです：Dreams Inspect（測定検査）、Dreams Setup（CNC 段取り）、Dreams Machining（加工プログラム：旋削、フライス、曲げ、パンチ、レーザー/プラズマ切断、プレス、ワイヤ放電）、Dreams Monitor（サーバーと生産管理 Web）。", q8: "価格はいくらですか？", a8: "ソフトを入れるパソコン 1 台ごとの料金で、サーバーは無料です。1・3・12 か月のサブスクリプションか買い切り。お見積りは Facebook でお問い合わせください。", q9: "試用するには？", a9: "最新のインストーラーをダウンロードし、Windows 10 / 11 にインストール（約 1 分）。3 日間すべての機能を試せます。継続利用はマシンコードを送ってアクティベーションコードを受け取ってください。", q10: "図面から CNC プログラムを作れますか？", a10: "はい。PDF 図面を入れると寸法と公差を読み取ります。各寸法を確認して「正しい」にチェックすると、Dreams Machining が旋削/フライスのプログラムを作ります。ソフトは推測せず、必ず人が確認します。",
  lienHeChu: "お問い合わせ" },
 ko: { ten: "한국어",
  m1: "소프트웨어", m2: "작동 방식", m4: "가격", m5: "자주 묻는 질문", thu: "무료 체험",
@@ -501,6 +625,7 @@ ko: { ten: "한국어",
  fb: "Facebook 문의: 견적, 활성화 코드",
  hl1: "공차를 한눈에:", hl1p: "치수를 고르면 상한 / 하한과 공차 범위가 바로 표시됩니다.", hl2: "어디를, 어떻게 측정:", hl2p: "측정 위치, 측정 방법, 공차에 맞는 측정기를 안내합니다.", hl3: "잘못된 측정기 차단:", hl3p: "종류 오류, 분해능 부족, 측정 범위 밖, 교정 기한 경과 시 측정 불가.", hl4: "빠른 입력:", hl4p: "직접 입력하거나 케이블 / USB로 측정기에서 바로 전송.", hl5: "즉시 결과:", hl5p: "초록 / 노랑 / 빨강 표시, NG는 재측정 필수, 조치 제안. 키코로 멀리서도 결과 확인.", 
   m6: "작업 흐름", bvH: "도면만 넣으면 – 모든 공정이 연결", bvP: "PDF 도면 하나가 프로그래밍, 셋업, 검사부터 관리 화면까지 이어집니다. 데이터를 다시 입력할 필요가 없습니다.", bv1: "PDF 도면", bv1p: "끌어다 놓으면 치수, 공차, 재질을 읽고 벌룬 번호를 매김", bv2: "사람이 확인", bv2p: "치수마다 “맞음” 체크 – 소프트웨어는 추측하지 않음", bv3: "CNC 프로그램", bv3p: "Machining 이 공정, 안전한 절삭 조건, 선삭 / 밀링 프로그램 작성", bv4: "셋업 방법", bv4p: "Setup: 셋업 횟수, 가공 면 순서, 3-2-1 위치 결정, G54, 공구", bv5: "검사", bv5p: "Inspect: 도면 공차를 그대로 쓴 검사 계획, 같은 벌룬 번호", bv6: "추적", bv6p: "Monitor: PO별 진행, 재공품, 불량을 공장 TV에 표시", mucH: "공장에 맞는 단계를 선택", mucP: "작게 시작하고 필요할 때 확장 – 데이터는 그대로.", mc1: "소규모 공장", mc1p: "장비 1–3대, 사장이 직접 관리", mc1a: "각 프로그램을 PC 한 대에서 단독 사용", mc1b: "도면 → 프로그램 → 셋업 → 검사", mc1c: "종이 작업지시서 인쇄, 아직 스캐너 불필요", mc2: "중규모 공장", mc2p: "여러 주문을 동시에 생산", mc2a: "QR 코드가 있는 작업지시서, 공정마다 입 / 출 스캔", mc2b: "사내 네트워크의 생산 추적 웹", mc2c: "캘리퍼스, 마이크로미터를 USB 케이블로 PC에 연결", mc3: "대규모 공장 – 그룹사 수준 시스템", mc3p: "공정과 관리자가 많음", mc3a: "Dreams Monitor 서버, LAN으로 각 공정 워크스테이션 연결", mc3b: "관리자는 TV와 사무실 PC에서 진행, 재공품, 불량 확인", mc3c: "여러 공장: 공장마다 전용 추적 페이지", wH: "생산 추적 웹 – Dreams Monitor", wP: "공장의 TV나 PC에서 브라우저를 열고 서버 주소(예: http://192.168.1.10:5080)를 입력합니다. 설치 불필요, 사내 네트워크에서만 동작합니다.", anhWeb: "Dreams Monitor 생산 추적 웹 (샘플 데이터)",
+ bdH2: "새 버전 소식 받기", bdP2: "Facebook으로 메시지를 보내 주시면 새 버전과 새 기능을 알려 드립니다.", ftHT: "지원", ftTai: "다운로드 및 가격", ftVe: "Dreams 소개", ftPh: "모든 릴리스", gopH: "웹사이트 개선에 도움을 주세요", gopP: "의견이나 아이디어를 보내 주세요", gopMail: "Dreams 웹사이트 의견", trTen: "Dreams 도우미", trChao: "안녕하세요! Dreams 소프트웨어에 대해 물어보시거나 아래 추천 질문을 눌러 보세요:", trNhap: "질문을 입력하세요…", trGui: "보내기", trKhong: "이 질문에 대한 답변이 아직 없습니다. Facebook이나 이메일로 연락 주시면 담당자가 답변드립니다.", trGhiChu: "미리 준비한 FAQ에서 답변합니다 – AI가 아닙니다.", trMo: "도우미에게 묻기", trDong: "닫기", q7: "어떤 프로그램이 있나요?", a7: "4가지: Dreams Inspect(측정 검사), Dreams Setup(CNC 셋업), Dreams Machining(가공 프로그래밍: 선삭, 밀링, 절곡, 펀칭, 레이저/플라즈마 절단, 프레스, 와이어 방전) 및 Dreams Monitor(서버와 생산 추적 웹).", q8: "가격은 얼마인가요?", a8: "소프트웨어를 설치하는 컴퓨터 한 대마다 요금이 있으며 서버는 무료입니다. 1·3·12개월 구독 또는 영구 구매. 견적은 Facebook으로 문의하세요.", q9: "어떻게 체험하나요?", a9: "최신 설치 파일을 받아 Windows 10 / 11에 설치하세요(약 1분). 3일 동안 모든 기능을 쓸 수 있습니다. 계속 쓰려면 기기 코드를 보내 활성화 코드를 받으세요.", q10: "도면에서 CNC 프로그램을 만들 수 있나요?", a10: "네. PDF 도면을 넣으면 치수와 공차를 읽습니다. 치수마다 확인하고 “맞음”에 체크하면 Dreams Machining이 선삭/밀링 프로그램을 만듭니다. 소프트웨어가 추측하지 않고 항상 사람이 확인합니다.",
  lienHeChu: "문의" },
 es: { ten: "Español",
  m1: "Software", m2: "Cómo funciona", m4: "Precios", m5: "Preguntas", thu: "Prueba gratis",
@@ -538,6 +663,7 @@ es: { ten: "Español",
  fb: "Escríbanos por Facebook: presupuesto, código de activación",
  hl1: "Tolerancia clara:", hl1p: "límites superior / inferior y banda de tolerancia al elegir la cota.", hl2: "Dónde y cómo medir:", hl2p: "posición, método de medición y el instrumento adecuado para la tolerancia.", hl3: "Bloquea instrumentos incorrectos:", hl3p: "tipo equivocado, resolución insuficiente, fuera de rango o calibración vencida: no se permite medir.", hl4: "Entrada rápida:", hl4p: "teclee el valor o envíelo directamente desde el instrumento por cable / USB.", hl5: "Resultado al instante:", hl5p: "luz verde / amarilla / roja, NG obliga a volver a medir, sugerencias; Kiko muestra el resultado de lejos.", 
   m6: "Flujo de trabajo", bvH: "Suelte un plano – todas las etapas se conectan", bvP: "Un plano PDF recorre la programación, la sujeción y la inspección hasta la pantalla del jefe. Sin volver a teclear datos.", bv1: "Plano PDF", bv1p: "Arrastre y suelte: lee cotas, tolerancias y material, y numera globos", bv2: "Usted confirma", bv2p: "Marque “Correcto” en cada cota – el software nunca adivina", bv3: "Programa CNC", bv3p: "Machining crea el proceso, datos de corte seguros y programas de torneado / fresado", bv4: "Sujeción", bv4p: "Setup: cuántas sujeciones, qué cara primero, posicionamiento 3-2-1, G54, herramientas", bv5: "Inspección", bv5p: "Inspect: plan de medición con las tolerancias del plano, mismos números de globo", bv6: "Seguimiento", bv6p: "Monitor: avance de cada PO, WIP y NG en la TV del taller", mucH: "Elija el nivel que se ajusta a su taller", mucP: "Empiece pequeño y crezca cuando haga falta – sus datos se conservan.", mc1: "Taller pequeño", mc1p: "1–3 máquinas, gestionado por el dueño", mc1a: "Cada programa funciona solo en un PC", mc1b: "Plano → programa → sujeción → inspección", mc1c: "Hojas de trabajo en papel, aún sin escáner", mc2: "Taller mediano", mc2p: "Muchos pedidos a la vez", mc2a: "Hojas de trabajo con código QR, escaneo ENTRADA / SALIDA en cada etapa", mc2b: "Web de seguimiento de producción en la red local", mc2c: "Calibres y micrómetros conectados por cable USB", mc3: "Planta grande – sistema tipo corporativo", mc3p: "Muchas etapas, muchos responsables", mc3a: "Servidor Dreams Monitor, red LAN con estaciones en cada etapa", mc3b: "Los jefes ven avance, WIP y NG en TVs y PCs de oficina", mc3c: "Varias plantas: cada una con su propia página", wH: "Web de seguimiento de producción – Dreams Monitor", wP: "Abra el navegador en una TV o PC del taller e ingrese la dirección del servidor (p. ej. http://192.168.1.10:5080). Sin instalar nada; funciona solo en su red local.", anhWeb: "Web de seguimiento Dreams Monitor (datos de ejemplo)",
+ bdH2: "Novedades de versiones", bdP2: "Escríbenos por Facebook y te avisamos de nuevas versiones y funciones.", ftHT: "Soporte", ftTai: "Descarga y precios", ftVe: "Sobre Dreams", ftPh: "Todas las versiones", gopH: "Ayúdanos a mejorar este sitio", gopP: "Envíanos tus comentarios o ideas", gopMail: "Comentarios sobre el sitio de Dreams", trTen: "Asistente Dreams", trChao: "¡Hola! Pregúntame sobre el software Dreams o pulsa una pregunta sugerida:", trNhap: "Escribe tu pregunta…", trGui: "Enviar", trKhong: "Todavía no tengo respuesta para eso. Escríbenos por Facebook o correo y te responderemos.", trGhiChu: "Las respuestas vienen de preguntas frecuentes preparadas, no de una IA.", trMo: "Preguntar al asistente", trDong: "Cerrar", q7: "¿Qué programas incluye?", a7: "Cuatro programas: Dreams Inspect (inspección), Dreams Setup (preparación CNC), Dreams Machining (programación: torneado, fresado, plegado, punzonado, corte láser / plasma, estampado, electroerosión por hilo) y Dreams Monitor (servidor y web de seguimiento de producción).", q8: "¿Cuánto cuesta?", a8: "Se cobra por cada ordenador con el software; el servidor es gratis. Suscripción de 1, 3 o 12 meses, o compra única. Escríbenos por Facebook para un presupuesto.", q9: "¿Cómo lo pruebo?", a9: "Descarga el instalador más reciente e instálalo en Windows 10 / 11 (cerca de 1 minuto). La prueba de 3 días tiene todas las funciones. Para seguir usándolo, envía el código de tu equipo y recibe un código de activación.", q10: "¿Puede crear el programa CNC a partir del plano?", a10: "Sí: arrastra el plano PDF y el software lee cotas y tolerancias; tú las revisas y marcas “Correcto” en cada una, y Dreams Machining crea el programa de torneado / fresado. El software nunca adivina: siempre confirma una persona.",
  lienHeChu: "Contacto" },
 fr: { ten: "Français",
  m1: "Logiciels", m2: "Fonctionnement", m4: "Tarifs", m5: "FAQ", thu: "Essai gratuit",
@@ -575,6 +701,7 @@ fr: { ten: "Français",
  fb: "Écrivez-nous sur Facebook : devis, code d'activation",
  hl1: "Tolérance claire :", hl1p: "limites haute / basse et intervalle de tolérance dès le choix de la cote.", hl2: "Où et comment mesurer :", hl2p: "emplacement, méthode de mesure et instrument adapté à la tolérance.", hl3: "Instruments inadaptés bloqués :", hl3p: "mauvais type, résolution insuffisante, hors plage ou étalonnage échu : mesure interdite.", hl4: "Saisie rapide :", hl4p: "tapez la valeur ou envoyez-la directement depuis l'instrument par câble / USB.", hl5: "Résultat immédiat :", hl5p: "voyant vert / jaune / rouge, NG à remesurer, suggestions ; Kiko montre le résultat de loin.", 
   m6: "Déroulement", bvH: "Déposez un plan – toutes les étapes s'enchaînent", bvP: "Un plan PDF passe de la programmation au montage, au contrôle puis à l'écran du responsable. Aucune ressaisie.", bv1: "Plan PDF", bv1p: "Glisser-déposer : cotes, tolérances et matière lues, bulles numérotées", bv2: "Vous validez", bv2p: "Cochez « Correct » pour chaque cote – le logiciel ne devine jamais", bv3: "Programme CN", bv3p: "Machining établit la gamme, des conditions de coupe sûres, les programmes de tournage / fraisage", bv4: "Montage", bv4p: "Setup : nombre de montages, face à usiner en premier, mise en position 3-2-1, G54, outils", bv5: "Contrôle", bv5p: "Inspect : plan de contrôle avec les tolérances du plan, mêmes numéros de bulles", bv6: "Suivi", bv6p: "Monitor : avancement de chaque OF, en-cours et NG sur la TV de l'atelier", mucH: "Choisissez le niveau adapté à votre atelier", mucP: "Commencez petit, évoluez si besoin – vos données sont conservées.", mc1: "Petit atelier", mc1p: "1 à 3 machines, géré par le patron", mc1a: "Chaque logiciel fonctionne seul sur un PC", mc1b: "Plan → programme → montage → contrôle", mc1c: "Fiches de travail papier, pas encore de scanner", mc2: "Atelier moyen", mc2p: "Plusieurs commandes en même temps", mc2a: "Fiches de travail avec QR code, scan ENTRÉE / SORTIE à chaque étape", mc2b: "Web de suivi de production sur le réseau local", mc2c: "Pieds à coulisse et micromètres reliés par câble USB", mc3: "Grande usine – système de type groupe", mc3p: "Nombreuses étapes, nombreux responsables", mc3a: "Serveur Dreams Monitor, réseau LAN reliant les postes de chaque étape", mc3b: "Les responsables voient avancement, en-cours et NG sur TV et PC de bureau", mc3c: "Plusieurs usines : une page de suivi pour chacune", wH: "Web de suivi de production – Dreams Monitor", wP: "Ouvrez un navigateur sur une TV ou un PC de l'atelier et saisissez l'adresse du serveur (ex. http://192.168.1.10:5080). Rien à installer ; fonctionne uniquement sur votre réseau local.", anhWeb: "Web de suivi Dreams Monitor (données d'exemple)",
+ bdH2: "Nouvelles versions", bdP2: "Écrivez-nous sur Facebook pour être prévenu des nouvelles versions et fonctions.", ftHT: "Assistance", ftTai: "Téléchargement et tarifs", ftVe: "À propos de Dreams", ftPh: "Toutes les versions", gopH: "Aidez-nous à améliorer ce site", gopP: "Envoyez-nous vos remarques ou idées", gopMail: "Avis sur le site Dreams", trTen: "Assistant Dreams", trChao: "Bonjour ! Posez-moi une question sur les logiciels Dreams ou choisissez une question proposée :", trNhap: "Écrivez votre question…", trGui: "Envoyer", trKhong: "Je n’ai pas encore de réponse à cette question. Écrivez-nous sur Facebook ou par e-mail, nous vous répondrons.", trGhiChu: "Réponses tirées d’une FAQ préparée – pas d’IA.", trMo: "Poser une question", trDong: "Fermer", q7: "Quels logiciels sont proposés ?", a7: "Quatre logiciels : Dreams Inspect (contrôle), Dreams Setup (réglage CNC), Dreams Machining (programmation : tournage, fraisage, pliage, poinçonnage, découpe laser / plasma, emboutissage, électroérosion à fil) et Dreams Monitor (serveur et page web de suivi de production).", q8: "Combien ça coûte ?", a8: "Tarif par ordinateur équipé ; le serveur est gratuit. Abonnement de 1, 3 ou 12 mois, ou achat définitif. Écrivez-nous sur Facebook pour un devis.", q9: "Comment l’essayer ?", a9: "Téléchargez le dernier installateur et installez-le sur Windows 10 / 11 (environ 1 minute). L’essai de 3 jours inclut toutes les fonctions. Pour continuer, envoyez le code machine et recevez un code d’activation.", q10: "Peut-il créer le programme CNC à partir du plan ?", a10: "Oui : déposez le plan PDF, le logiciel lit les cotes et tolérances ; vous les vérifiez et cochez « Correct » pour chacune, puis Dreams Machining crée le programme de tournage / fraisage. Le logiciel ne devine jamais : une personne confirme toujours.",
  lienHeChu: "Contact" },
 de: { ten: "Deutsch",
  m1: "Software", m2: "So funktioniert's", m4: "Preise", m5: "FAQ", thu: "Kostenlos testen",
@@ -612,6 +739,7 @@ de: { ten: "Deutsch",
  fb: "Schreiben Sie uns auf Facebook: Angebot, Aktivierungscode",
  hl1: "Toleranz auf einen Blick:", hl1p: "obere / untere Grenze und Toleranzband erscheinen sofort beim Wählen des Maßes.", hl2: "Wo und wie messen:", hl2p: "Messstelle, Messmethode und das passende Prüfmittel zur Toleranz.", hl3: "Falsche Prüfmittel gesperrt:", hl3p: "falscher Typ, zu grobe Auflösung, außerhalb des Messbereichs oder Kalibrierung abgelaufen – keine Messung möglich.", hl4: "Schnelle Eingabe:", hl4p: "Wert eintippen oder direkt vom Prüfmittel über Kabel / USB senden.", hl5: "Sofortiges Ergebnis:", hl5p: "Grün / Gelb / Rot, n.i.O. muss nachgemessen werden, Abhilfevorschläge; Kiko zeigt das Ergebnis schon von Weitem.", 
   m6: "Ablauf", bvH: "Zeichnung rein – alle Schritte sind verbunden", bvP: "Eine PDF-Zeichnung läuft von der Programmierung über Aufspannung und Prüfung bis zum Bildschirm des Leiters. Keine doppelte Eingabe.", bv1: "PDF-Zeichnung", bv1p: "Per Drag & Drop: Maße, Toleranzen und Werkstoff werden gelesen und nummeriert", bv2: "Sie bestätigen", bv2p: "Jedes Maß mit „Richtig“ abhaken – die Software rät nie", bv3: "CNC-Programm", bv3p: "Machining erstellt Arbeitsplan, sichere Schnittdaten, Dreh- / Fräsprogramme", bv4: "Aufspannung", bv4p: "Setup: wie viele Aufspannungen, welche Seite zuerst, 3-2-1-Ausrichtung, G54, Werkzeuge", bv5: "Prüfung", bv5p: "Inspect: Prüfplan mit den Toleranzen der Zeichnung, gleiche Ballonnummern", bv6: "Verfolgung", bv6p: "Monitor: Fortschritt jedes Auftrags, WIP und NG auf dem Hallen-TV", mucH: "Wählen Sie die passende Stufe", mucP: "Klein anfangen, bei Bedarf erweitern – Ihre Daten bleiben erhalten.", mc1: "Kleiner Betrieb", mc1p: "1–3 Maschinen, vom Inhaber geführt", mc1a: "Jede Software läuft allein auf einem PC", mc1b: "Zeichnung → Programm → Aufspannung → Prüfung", mc1c: "Papier-Laufkarten, noch kein Scanner nötig", mc2: "Mittlerer Betrieb", mc2p: "Viele Aufträge gleichzeitig", mc2a: "Laufkarten mit QR-Code, Scan EIN / AUS an jedem Schritt", mc2b: "Produktionsverfolgung im lokalen Netzwerk", mc2c: "Messschieber und Mikrometer per USB-Kabel am PC", mc3: "Großer Betrieb – System wie im Konzern", mc3p: "Viele Schritte, viele Leiter", mc3a: "Dreams-Monitor-Server, LAN verbindet Arbeitsplätze an jedem Schritt", mc3b: "Leiter sehen Fortschritt, WIP und NG auf TVs und Büro-PCs", mc3c: "Mehrere Werke: jedes mit eigener Seite", wH: "Web zur Produktionsverfolgung – Dreams Monitor", wP: "Browser auf einem TV oder PC in der Halle öffnen und die Serveradresse eingeben (z. B. http://192.168.1.10:5080). Keine Installation; läuft nur im lokalen Netzwerk.", anhWeb: "Produktionsverfolgung Dreams Monitor (Beispieldaten)",
+ bdH2: "Neuigkeiten zu Versionen", bdP2: "Schreiben Sie uns auf Facebook – wir informieren Sie über neue Versionen und Funktionen.", ftHT: "Support", ftTai: "Download & Preise", ftVe: "Über Dreams", ftPh: "Alle Versionen", gopH: "Helfen Sie uns, die Website zu verbessern", gopP: "Senden Sie uns Feedback oder Ideen", gopMail: "Feedback zur Dreams-Website", trTen: "Dreams-Assistent", trChao: "Hallo! Fragen Sie mich zur Dreams-Software oder tippen Sie auf eine Beispielfrage:", trNhap: "Frage eingeben…", trGui: "Senden", trKhong: "Darauf habe ich noch keine Antwort. Schreiben Sie uns auf Facebook oder per E-Mail, wir melden uns.", trGhiChu: "Antworten aus vorbereiteten FAQ – keine KI.", trMo: "Assistent fragen", trDong: "Schließen", q7: "Welche Programme gibt es?", a7: "Vier Programme: Dreams Inspect (Prüfung), Dreams Setup (CNC-Einrichtung), Dreams Machining (CNC-Programmierung: Drehen, Fräsen, Biegen, Stanzen, Laser-/Plasmaschneiden, Umformen, Drahterodieren) und Dreams Monitor (Server und Web-Seite zur Fertigungsverfolgung).", q8: "Was kostet es?", a8: "Abgerechnet pro Computer mit der Software; der Server ist kostenlos. Abo für 1, 3 oder 12 Monate oder Kauf. Angebot per Facebook-Nachricht.", q9: "Wie kann ich es testen?", a9: "Neuesten Installer herunterladen und unter Windows 10 / 11 installieren (ca. 1 Minute). Die 3-tägige Testphase enthält alle Funktionen. Zum Weiterarbeiten den Maschinencode senden und einen Aktivierungscode erhalten.", q10: "Erstellt es das CNC-Programm aus der Zeichnung?", a10: "Ja: PDF-Zeichnung hineinziehen, die Software liest Maße und Toleranzen; Sie prüfen jedes Maß und haken „Richtig“ an, dann erstellt Dreams Machining das Dreh-/Fräsprogramm. Die Software rät nie – ein Mensch bestätigt immer.",
  lienHeChu: "Kontakt" },
 "pt-BR": { ten: "Português (Brasil)",
  m1: "Software", m2: "Como funciona", m4: "Preços", m5: "Perguntas", thu: "Teste grátis",
@@ -649,6 +777,7 @@ de: { ten: "Deutsch",
  fb: "Fale conosco pelo Facebook: orçamento, código de ativação",
  hl1: "Tolerância clara:", hl1p: "limites superior / inferior e faixa de tolerância assim que a cota é escolhida.", hl2: "Onde e como medir:", hl2p: "local, método de medição e o instrumento certo para a tolerância.", hl3: "Bloqueia instrumentos errados:", hl3p: "tipo errado, resolução insuficiente, fora da faixa ou calibração vencida: não é permitido medir.", hl4: "Entrada rápida:", hl4p: "digite o valor ou envie direto do instrumento por cabo / USB.", hl5: "Resultado na hora:", hl5p: "luz verde / amarela / vermelha, NG exige nova medição, sugestões; a Kiko mostra o resultado de longe.", 
   m6: "Fluxo de trabalho", bvH: "Solte um desenho – todas as etapas se conectam", bvP: "Um desenho PDF passa pela programação, fixação e inspeção até a tela do gestor. Sem digitar dados duas vezes.", bv1: "Desenho PDF", bv1p: "Arraste e solte: lê cotas, tolerâncias e material e numera balões", bv2: "Você confirma", bv2p: "Marque “Correto” em cada cota – o software nunca adivinha", bv3: "Programa CNC", bv3p: "Machining monta o processo, dados de corte seguros e programas de torneamento / fresamento", bv4: "Fixação", bv4p: "Setup: quantas fixações, qual face primeiro, posicionamento 3-2-1, G54, ferramentas", bv5: "Inspeção", bv5p: "Inspect: plano de medição com as tolerâncias do desenho, mesmos números de balão", bv6: "Acompanhamento", bv6p: "Monitor: andamento de cada PO, WIP e NG na TV da fábrica", mucH: "Escolha o nível certo para sua fábrica", mucP: "Comece pequeno e cresça quando precisar – seus dados continuam.", mc1: "Oficina pequena", mc1p: "1–3 máquinas, gerida pelo dono", mc1a: "Cada software roda sozinho em um PC", mc1b: "Desenho → programa → fixação → inspeção", mc1c: "Fichas de produção em papel, ainda sem leitor", mc2: "Fábrica média", mc2p: "Muitos pedidos ao mesmo tempo", mc2a: "Fichas de produção com QR code, leitura ENTRADA / SAÍDA em cada etapa", mc2b: "Web de acompanhamento da produção na rede local", mc2c: "Paquímetros e micrômetros ligados por cabo USB", mc3: "Fábrica grande – sistema de grupo", mc3p: "Muitas etapas, muitos gestores", mc3a: "Servidor Dreams Monitor, rede LAN ligando estações em cada etapa", mc3b: "Gestores veem andamento, WIP e NG em TVs e PCs do escritório", mc3c: "Várias fábricas: cada uma com sua página", wH: "Web de acompanhamento da produção – Dreams Monitor", wP: "Abra o navegador em uma TV ou PC da fábrica e digite o endereço do servidor (ex.: http://192.168.1.10:5080). Nada para instalar; funciona só na rede local.", anhWeb: "Web de acompanhamento Dreams Monitor (dados de exemplo)",
+ bdH2: "Novidades de versões", bdP2: "Mande mensagem no Facebook e avisamos sobre novas versões e recursos.", ftHT: "Suporte", ftTai: "Download e preços", ftVe: "Sobre a Dreams", ftPh: "Todas as versões", gopH: "Ajude-nos a melhorar este site", gopP: "Envie sua opinião ou ideias", gopMail: "Opinião sobre o site Dreams", trTen: "Assistente Dreams", trChao: "Olá! Pergunte sobre os programas Dreams ou toque em uma pergunta sugerida:", trNhap: "Digite sua pergunta…", trGui: "Enviar", trKhong: "Ainda não tenho resposta para isso. Mande mensagem no Facebook ou por e-mail que responderemos.", trGhiChu: "Respostas de um FAQ preparado – não é IA.", trMo: "Perguntar ao assistente", trDong: "Fechar", q7: "Quais programas existem?", a7: "Quatro programas: Dreams Inspect (inspeção), Dreams Setup (preparação CNC), Dreams Machining (programação: torneamento, fresamento, dobra, puncionamento, corte a laser / plasma, estampagem, eletroerosão a fio) e Dreams Monitor (servidor e página web de acompanhamento da produção).", q8: "Quanto custa?", a8: "Cobrado por computador com o programa; o servidor é grátis. Assinatura de 1, 3 ou 12 meses, ou compra definitiva. Peça um orçamento pelo Facebook.", q9: "Como experimentar?", a9: "Baixe o instalador mais recente e instale no Windows 10 / 11 (cerca de 1 minuto). O teste de 3 dias tem todos os recursos. Para continuar usando, envie o código da máquina e receba um código de ativação.", q10: "Ele cria o programa CNC a partir do desenho?", a10: "Sim: arraste o desenho em PDF e o programa lê cotas e tolerâncias; você confere cada uma e marca “Correto”, e o Dreams Machining cria o programa de torneamento / fresamento. O programa nunca adivinha – sempre há uma pessoa confirmando.",
  lienHeChu: "Contato" },
 ru: { ten: "Русский",
  m1: "Программы", m2: "Как это работает", m4: "Цены", m5: "Вопросы", thu: "Попробовать",
@@ -686,11 +815,12 @@ ru: { ten: "Русский",
  fb: "Напишите нам в Facebook: цена, код активации",
  hl1: "Допуск сразу виден:", hl1p: "верхняя / нижняя граница и поле допуска появляются при выборе размера.", hl2: "Где и как измерять:", hl2p: "место измерения, способ и подходящее средство измерения для допуска.", hl3: "Неподходящие средства измерения блокируются:", hl3p: "не тот тип, грубая цена деления, вне диапазона или истекла поверка – измерять нельзя.", hl4: "Быстрый ввод:", hl4p: "введите значение вручную или передайте прямо с инструмента по кабелю / USB.", hl5: "Мгновенный результат:", hl5p: "зелёный / жёлтый / красный, брак требует перемера, советы по устранению; Кико показывает результат издалека.", 
   m6: "Процесс", bvH: "Загрузите чертёж – все этапы связаны", bvP: "Один PDF-чертёж проходит через программирование, установку и контроль до экрана руководителя. Без повторного ввода.", bv1: "PDF-чертёж", bv1p: "Перетащите файл: размеры, допуски и материал считываются, ставятся номера выносок", bv2: "Вы подтверждаете", bv2p: "Отметьте «Верно» для каждого размера – программа не угадывает", bv3: "Программа ЧПУ", bv3p: "Machining составляет техпроцесс, безопасные режимы, программы токарной / фрезерной обработки", bv4: "Установка", bv4p: "Setup: сколько установов, какая сторона первой, базирование 3-2-1, G54, инструмент", bv5: "Контроль", bv5p: "Inspect: план контроля с допусками из чертежа, те же номера выносок", bv6: "Отслеживание", bv6p: "Monitor: ход каждого заказа, НЗП и брак на экране в цехе", mucH: "Выберите уровень для вашего цеха", mucP: "Начните с малого и расширяйтесь – данные сохраняются.", mc1: "Малый цех", mc1p: "1–3 станка, управляет владелец", mc1a: "Каждая программа работает отдельно на одном ПК", mc1b: "Чертёж → программа → установка → контроль", mc1c: "Бумажные маршрутные листы, сканер пока не нужен", mc2: "Средний цех", mc2p: "Много заказов одновременно", mc2a: "Маршрутные листы с QR-кодом, скан ВХОД / ВЫХОД на каждом этапе", mc2b: "Веб-страница отслеживания в локальной сети", mc2c: "Штангенциркули и микрометры через USB-кабель", mc3: "Крупный завод – система уровня корпорации", mc3p: "Много этапов, много руководителей", mc3a: "Сервер Dreams Monitor, локальная сеть с рабочими местами на каждом этапе", mc3b: "Руководители видят ход работ, НЗП и брак на экранах и офисных ПК", mc3c: "Несколько заводов: у каждого своя страница", wH: "Веб отслеживания производства – Dreams Monitor", wP: "Откройте браузер на экране или ПК в цехе и введите адрес сервера (например, http://192.168.1.10:5080). Ничего устанавливать не нужно; работает только в локальной сети.", anhWeb: "Веб отслеживания Dreams Monitor (тестовые данные)",
+ bdH2: "Новости о версиях", bdP2: "Напишите нам в Facebook — сообщим о новых версиях и функциях.", ftHT: "Поддержка", ftTai: "Загрузка и цены", ftVe: "О Dreams", ftPh: "Все выпуски", gopH: "Помогите улучшить сайт", gopP: "Отправьте отзыв или идею", gopMail: "Отзыв о сайте Dreams", trTen: "Помощник Dreams", trChao: "Здравствуйте! Спросите о программах Dreams или выберите вопрос ниже:", trNhap: "Введите вопрос…", trGui: "Отправить", trKhong: "На этот вопрос пока нет ответа. Напишите нам в Facebook или по почте — ответственный ответит.", trGhiChu: "Ответы из подготовленных вопросов — это не ИИ.", trMo: "Спросить помощника", trDong: "Закрыть", q7: "Какие программы есть?", a7: "Четыре программы: Dreams Inspect (контроль), Dreams Setup (наладка ЧПУ), Dreams Machining (программирование: токарная и фрезерная обработка, гибка, вырубка, лазерная / плазменная резка, штамповка, электроэрозия) и Dreams Monitor (сервер и веб-страница отслеживания производства).", q8: "Сколько стоит?", a8: "Оплата за каждый компьютер с программой; сервер бесплатно. Подписка на 1, 3 или 12 месяцев либо покупка навсегда. Цену уточните в Facebook.", q9: "Как попробовать?", a9: "Скачайте последний установщик и установите на Windows 10 / 11 (около 1 минуты). Пробный период 3 дня со всеми функциями. Чтобы продолжить, отправьте код компьютера и получите код активации.", q10: "Может ли он сделать программу ЧПУ по чертежу?", a10: "Да: перетащите PDF-чертёж, программа считает размеры и допуски; вы проверяете каждый и отмечаете «Верно», затем Dreams Machining создаёт программу точения / фрезерования. Программа не угадывает — всегда подтверждает человек.",
  lienHeChu: "Контакты" },
 };
 
-const sel = document.getElementById("nn");
-for (const [ma, d] of Object.entries(T)) sel.add(new Option(d.ten, ma));
+const sel = document.getElementById("nn"), sel2 = document.getElementById("nn2");
+for (const [ma, d] of Object.entries(T)) { sel.add(new Option(d.ten, ma)); sel2.add(new Option(d.ten, ma)); }
 
 // localStorage có thể bị chặn (trình duyệt riêng tư, file mở trực tiếp) – không để trang lỗi.
 function docLuu() { try { return localStorage.getItem("nn"); } catch { return null; } }
@@ -711,12 +841,113 @@ function dat(ma) {
   document.title = "Dreams – " + d.h1;
   document.getElementById("anh-do").src = ma === "vi" ? "man-hinh-do-kiem.png" : "man-hinh-do-kiem-en.png";
   document.getElementById("anh-web").src = ma === "vi" ? "web-theo-doi.png" : "web-theo-doi-en.png";
-  const lh = document.getElementById("lien-he");
-  if (lh.dataset.co) lh.querySelector("b").textContent = d.lienHeChu;
-  sel.value = ma;
+  document.getElementById("gop-y").href = "mailto:jazzistdawn@gmail.com?subject=" + encodeURIComponent(d.gopMail);
+  document.getElementById("tl-o").placeholder = d.trNhap;
+  document.getElementById("tl-dong").setAttribute("aria-label", d.trDong);
+  sel.value = ma; sel2.value = ma;
+  if (TL.daMo) TL.batDau();
 }
 
 sel.addEventListener("change", () => { ghiLuu(sel.value); dat(sel.value); });
+sel2.addEventListener("change", () => { ghiLuu(sel2.value); dat(sel2.value); });
+
+// ---- Trợ lý hỏi đáp: trả lời từ bộ hỏi đáp q1..q10 (đủ 10 ngôn ngữ), không gọi AI / máy chủ ----
+const TL = {
+  daMo: false,
+  khung: document.getElementById("tro-ly"),
+  noi: document.getElementById("tl-noi"),
+  goiY: [7, 9, 8, 10, 2, 5],
+  d() { return T[sel.value] || T.en; },
+  tin(chu, ai) {
+    const e = document.createElement("div");
+    e.className = "tl-tin " + ai; e.textContent = chu;
+    this.noi.appendChild(e); this.noi.scrollTop = this.noi.scrollHeight; return e;
+  },
+  nutGoiY(bo) {
+    const d = this.d(), g = document.createElement("div");
+    g.className = "tl-goi";
+    for (const i of this.goiY) if (i !== bo) {
+      const b = document.createElement("button"); b.type = "button"; b.textContent = d["q" + i];
+      b.onclick = () => this.hoi(d["q" + i], i); g.appendChild(b);
+    }
+    this.noi.appendChild(g); this.noi.scrollTop = this.noi.scrollHeight;
+  },
+  batDau() { this.noi.textContent = ""; this.tin(this.d().trChao, "may"); this.nutGoiY(); },
+  mo() { this.khung.classList.add("mo"); if (!this.daMo) { this.daMo = true; this.batDau(); } document.getElementById("tl-o").focus(); },
+  dong() { this.khung.classList.remove("mo"); },
+  // tách từ: chữ La-tinh / Kirin theo từ (bỏ dấu, bỏ từ đệm) + cặp từ liền nhau; chữ Hán / Kana / Hangul theo cặp ký tự
+  dem: new Set(("do i the a an is are it to of for in on what how can my me you does with and or which there this that be will " +
+    "co khong la the nao gi toi minh ban cua cho va duoc nhu nay thi nhe oi voi cai mot nhung con hay o " +
+    "que el la los las de es un una y en como cual del se lo " + "le les des est une et ou quel quels quelle comment il ce " +
+    "der die das ist ein eine und oder wie was ich zu mit es " + "os as do da um que qual quais e " +
+    "и в на ли как что это есть я с у " + "need needed required necesito necesita brauche brauchen precisa preciso faut нужен нужно").split(" ")),
+  // từ khóa thêm cho từng câu hỏi (mọi ngôn ngữ) – để hỏi kiểu nào cũng tìm ra
+  tuKhoa: [null,
+    "computer pc windows configuration requirements cấu hình máy tính yêu cầu ordenador computadora requisitos ordinateur Rechner Anforderungen computador компьютер требования 电脑 配置 パソコン 要件 컴퓨터 사양",
+    "internet online offline mạng wifi red réseau Netz интернет 互联网 网络 联网 インターネット 인터넷 오프라인",
+    "data backup lost sao lưu dữ liệu mất hỏng respaldo copia sauvegarde données Datensicherung Daten dados резервная данные 备份 数据 バックアップ データ 백업 데이터",
+    "caliper micrometer gauge usb cable thước cặp panme dụng cụ đo calibre micrómetro pied coulisse Messschieber Messschraube paquímetro micrômetro штангенциркуль микрометр 卡尺 千分尺 ノギス マイクロメータ 캘리퍼스 마이크로미터 측정기",
+    "language languages ngôn ngữ tiếng idioma idiomas langue langues Sprache Sprachen язык языки 语言 言語 언어",
+    "license licence activation activate key activar activer aktivieren ativar bản quyền kích hoạt licencia activación Lizenz Aktivierung licença ativação лицензия активация 许可 激活 ライセンス アクティベーション 라이선스 활성화",
+    "programs software products phần mềm sản phẩm programas logiciels Programme programas программы 软件 ソフト 프로그램 소프트웨어 inspect setup machining monitor",
+    "price prices cost pricing quote giá tiền báo giá precio coste prix tarif Preis Kosten preço custo цена стоимость 价格 价钱 価格 料金 가격 요금 비용",
+    "trial try download install free dùng thử tải cài miễn phí prueba descargar essai télécharger Test testen herunterladen teste baixar пробный скачать 试用 下载 試用 ダウンロード 체험 다운로드 무료",
+    "drawing pdf cnc gcode bản vẽ chương trình plano plan Zeichnung desenho чертеж 图纸 程序 図面 도면"],
+  tu(s) {
+    s = s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").normalize("NFC").replace(/đ/g, "d"); // NFC lại: giữ nguyên chữ Hàn
+    const ra = []; let truoc = null;
+    for (const m of s.matchAll(/[a-z0-9\u0400-\u04ff]+|[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]+/g)) {
+      const w = m[0];
+      if (/^[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(w)) { for (let i = 0; i < w.length - 1; i++) ra.push(w.slice(i, i + 2)); if (w.length === 1) ra.push(w); truoc = null; continue; }
+      if (w.length < 2 || this.dem.has(w)) { truoc = null; continue; }
+      ra.push(w);
+      if (truoc) ra.push(truoc + " " + w);
+      truoc = w;
+    }
+    return ra;
+  },
+  // khớp từ: giống hệt, hoặc cùng gốc (price / priced, language / languages)
+  khop(w, bo) {
+    if (bo.has(w)) return true;
+    if (w.length < 4 || w.includes(" ")) return false;
+    for (const x of bo) if (x.length >= 4 && !x.includes(" ") && (x.startsWith(w) || w.startsWith(x))) return true;
+    return false;
+  },
+  tim(cau) {
+    const d = this.d(), q = new Set(this.tu(cau)), bo = [];
+    for (let i = 1; i <= 10; i++) bo.push({ i, h: new Set(this.tu(d["q" + i] + " " + (T.en["q" + i] || "") + " " + this.tuKhoa[i])), a: new Set(this.tu(d["a" + i])) });
+    let tot = null, diem = 0;
+    for (const b of bo) {
+      let s = 0;
+      for (const w of q) {
+        const df = bo.filter(x => this.khop(w, x.h) || this.khop(w, x.a)).length;
+        if (!df) continue;
+        const idf = Math.log(1 + 10 / df) * (w.includes(" ") ? 2 : 1);
+        if (this.khop(w, b.h)) s += 2 * idf; else if (this.khop(w, b.a)) s += idf;
+      }
+      if (s > diem) { diem = s; tot = b.i; }
+    }
+    return diem >= 2 ? tot : null;
+  },
+  hoi(cau, i) {
+    cau = cau.trim(); if (!cau) return;
+    this.noi.querySelectorAll(".tl-goi").forEach(g => g.remove());
+    this.tin(cau, "nguoi");
+    const d = this.d(), so = i ?? this.tim(cau);
+    if (so) this.tin(d["a" + so], "may");
+    else {
+      const e = this.tin(d.trKhong + "\n", "may");
+      e.insertAdjacentHTML("beforeend", '<a href="https://www.facebook.com/phamhuy22011999" target="_blank" rel="noopener">Facebook</a> · <a href="mailto:jazzistdawn@gmail.com">Email</a>');
+    }
+    this.nutGoiY(so);
+  },
+};
+document.querySelectorAll(".mo-tro-ly").forEach(b => b.addEventListener("click", () => TL.mo()));
+document.getElementById("tl-dong").addEventListener("click", () => TL.dong());
+document.addEventListener("keydown", e => { if (e.key === "Escape") TL.dong(); });
+document.getElementById("tl-form").addEventListener("submit", e => {
+  e.preventDefault(); const o = document.getElementById("tl-o"); TL.hoi(o.value); o.value = "";
+});
 dat(chonNgonNgu());
 </script>
 </body>
